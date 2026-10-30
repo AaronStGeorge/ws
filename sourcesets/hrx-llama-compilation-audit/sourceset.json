@@ -1,0 +1,12 @@
+{
+  "repos": [
+    {
+      "url": "git@github.com:AMD-Ecosystem/llama.cpp.git",
+      "ref": "7ec3c4d157af1cc73bcbc778f3ca63f51fe3e469"
+    },
+    {
+      "url": "git@github.com:AaronStGeorge/hrx-system.git",
+      "ref": "82214dfb029975205d1c3a59164b678e2e21fc41"
+    }
+  ]
+}
