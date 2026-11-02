@@ -317,12 +317,21 @@ through them, and nothing placed there is safe.
   `sources/` by hand meant importing a thread library. That by-hand door
   and the guard that keeps it from destroying work are recorded with the
   package.
-- Where sourcesets are read from is the entry's configuration, not the
-  assignment's: `--sourcesets-dir` on the executable and on the MCP server
-  command, `prepare`'s `sourcesets_dir` for an Imp, and the workspace's
-  `sourcesets/` when none is given. The tool's parameters do not carry it:
-  an agent names a sourceset, and where the workspace keeps them is the
-  workspace's to configure.
+- Where sourcesets are read from is given per launch, by every entry:
+  `--sourcesets-dir` on the executable, `sourcesets_dir` on the MCP tool,
+  `prepare`'s `sourcesets_dir` for an Imp, and the workspace's `sourcesets/`
+  when none is given (or the MCP server command's `--sourcesets-dir`, which
+  sets the tool's default). Until 2026-10-29 the tool's parameters did not
+  carry it, on the reasoning that an agent names a sourceset and where the
+  workspace keeps them is the workspace's to configure. That left an agent
+  with no way to launch on sources the checked-in manifests do not pin,
+  such as a repository at a particular branch: the launcher reads the main
+  checkout's `sourcesets/` from any worktree, so a manifest written in a
+  workspace thread's own copy is never seen, and writing one into the main
+  checkout from a sibling worktree is the wrong shape even when it works.
+  A manifest an agent writes for one launch belongs in its own directory,
+  named on the call; one the work needs for good is still committed to
+  `sourcesets/`.
 
 ## MCP and the workspace-thread skill
 
@@ -334,7 +343,7 @@ checkout, so the same configuration works in linked worktrees and at
 different checkout paths, and a call from a child worktree creates a
 sibling in the same `.workspace-threads/`. `--sourcesets-dir DIR` on that
 command reads sourcesets from `DIR` instead of the main checkout's
-`sourcesets/`.
+`sourcesets/` for calls that name no directory of their own.
 
 Entering the main checkout with direnv installs the MCP dependencies when
 needed. Without direnv, install the workspace package manually:
@@ -349,7 +358,10 @@ Codex is not installed; install Codex when you want to use the tool.
 
 The server exposes exactly one tool, `create_workspace_thread`. Give either
 `bead_id`, or `name` with a nonempty `prompt` and optional `sourceset`,
-resolved as the executable's arguments are.
+resolved as the executable's arguments are. `sourcesets_dir`, an absolute
+path, reads the sourceset from that directory instead of the server's
+default, as the executable's `--sourcesets-dir` does; the server's cwd is
+not the caller's, so a relative path is refused.
 `parent_thread_id` adds a return address and tells the worker to report
 progress, blockers, and completion through Codex's native messaging tool.
 The result contains `thread_id`, `turn_id`, `name` (the typed title), and

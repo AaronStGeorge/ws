@@ -18,6 +18,14 @@ share the current checkout, such as a read-only review.
 - For a bead, pass `bead_id`. Its `sourceset:<name>` label selects the
   sourceset. The child is told to read the bead; `prompt` adds context.
 - Without a bead, pass `name` and `prompt`, plus `sourceset` if needed.
+- Sourcesets are read from the main checkout's `sourcesets/`, whichever
+  worktree you are in; a manifest edited in a workspace thread's own copy
+  is never seen. To launch on sources no checked-in sourceset pins, such
+  as a repository at a particular branch, write
+  `<dir>/<sourceset>/sourceset.json` in a directory of your own and pass
+  that directory as `sourcesets_dir`, an absolute path, with the
+  `sourceset` name (or a bead whose label names it). Sources the work
+  needs for good still belong committed under `sourcesets/`.
 - Pass this conversation's thread ID as `parent_thread_id` for replies.
   The shell's `CODEX_THREAD_ID` identifies the calling conversation.
 - Retain `thread_id`, `turn_id`, and `worktree` from the structured result.

@@ -78,7 +78,7 @@ def create(
     )
 
 
-def make_server(workspace: Path, sourcesets_dir: Path | None = None) -> FastMCP:
+def make_server(workspace: Path, default_sourcesets_dir: Path | None = None) -> FastMCP:
     server = FastMCP("workspace_threads")
 
     @server.tool()
@@ -88,6 +88,7 @@ def make_server(workspace: Path, sourcesets_dir: Path | None = None) -> FastMCP:
         sourceset: str | None = None,
         prompt: str | None = None,
         parent_thread_id: str | None = None,
+        sourcesets_dir: str | None = None,
     ) -> CreatedWorkspaceThread:
         """Start authorized work in an isolated workspace thread and return its IDs.
 
@@ -95,6 +96,11 @@ def make_server(workspace: Path, sourcesets_dir: Path | None = None) -> FastMCP:
         assignment; a named launch requires prompt and may specify sourceset.
         name is a free-text title; its slug names the worktree, and an
         existing slug is refused.
+        The sourceset is read from the main checkout's sourcesets/ unless
+        sourcesets_dir names another directory holding <sourceset>/sourceset.json:
+        an absolute path, since the server's cwd is not the caller's. Write a
+        manifest there to launch on sources the checked-in sourcesets do not
+        pin, such as a repository at a particular branch.
         Pass the calling thread's ID as parent_thread_id for replies. Uses
         ordinary Codex defaults. With a parent, the first turn is a short
         startup handshake: wait for it to finish, then use the built-in
@@ -102,6 +108,16 @@ def make_server(workspace: Path, sourcesets_dir: Path | None = None) -> FastMCP:
         Use built-in thread tools to read, message, and wait afterward.
         An existing worktree is refused, never replaced or reused.
         """
+        # The caller's directory, else the server's; the launcher applies the
+        # workspace default when both are None. The path enters from an
+        # agent here, so it is checked once: a relative path would resolve
+        # against the server's cwd, which the caller cannot see.
+        if sourcesets_dir is None:
+            chosen_dir = default_sourcesets_dir
+        else:
+            chosen_dir = Path(sourcesets_dir)
+            if not chosen_dir.is_absolute():
+                raise ValueError(f"sourcesets_dir must be an absolute path: {sourcesets_dir!r}")
         return create(
             workspace,
             bead_id=bead_id,
@@ -109,7 +125,7 @@ def make_server(workspace: Path, sourcesets_dir: Path | None = None) -> FastMCP:
             sourceset=sourceset,
             prompt=prompt,
             parent_thread_id=parent_thread_id,
-            sourcesets_dir=sourcesets_dir,
+            sourcesets_dir=chosen_dir,
         )
 
     return server
@@ -118,12 +134,12 @@ def make_server(workspace: Path, sourcesets_dir: Path | None = None) -> FastMCP:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--workspace", type=Path, required=True)
-    # The server's flag, not a tool parameter: an agent names a sourceset,
-    # and where the workspace keeps them is the workspace's to configure.
+    # The server's default; a call's own sourcesets_dir takes precedence.
     parser.add_argument(
         "--sourcesets-dir",
         type=Path,
-        help="directory to read sourcesets from; default: the workspace's sourcesets/",
+        help="directory to read sourcesets from when a call names none; "
+        "default: the workspace's sourcesets/",
     )
     args = parser.parse_args()
     make_server(main_checkout(args.workspace), args.sourcesets_dir).run(transport="stdio")
