@@ -127,10 +127,25 @@ class Client:
     def start_thread(self, cwd: Path, settings: dict[str, Any]) -> dict[str, Any]:
         """Create a thread with ``cwd``; returns the daemon's thread document.
 
-        ``settings`` are extra ``thread/start`` params, the caller's approval
-        policy and sandbox; empty means the user's own Codex defaults.
+        Explicit model and tier defaults keep daemon or UI preferences from
+        selecting ultrafast workers. Callers can still request overrides.
+        Check the daemon's resolved settings before allowing an opening turn.
         """
-        result = self.request("thread/start", {"cwd": str(cwd), **settings})
+        params = {
+            "cwd": str(cwd),
+            "model": "gpt-6-sol",
+            "serviceTier": "default",
+            **settings,
+        }
+        result = self.request("thread/start", params)
+        for key in ("model", "serviceTier"):
+            expected = params[key]
+            actual = result.get(key)
+            if actual != expected:
+                raise RuntimeError(
+                    f"thread {result['thread']['id']} resolved {key}={actual!r}; "
+                    f"requested {expected!r}. No opening turn was started."
+                )
         return result["thread"]
 
     def set_thread_name(self, thread_id: str, name: str) -> None:

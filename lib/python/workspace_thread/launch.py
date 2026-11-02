@@ -31,8 +31,8 @@ from .workspace import main_checkout, slugify
 # imps ran under `codex exec --dangerously-bypass-approvals-and-sandbox`. No
 # one will answer an approval prompt in a Run, so a thread that paused for
 # one would hang, and the imp design record's constraints ask for no
-# hardening. The executable and the MCP tool pass nothing and get the user's
-# own Codex defaults.
+# hardening. The executable and the MCP tool retain the user's approval and
+# sandbox defaults. Model and service tier defaults are set by Client.start_thread.
 UNATTENDED_SETTINGS: dict[str, Any] = {
     "approvalPolicy": "never",
     "sandbox": "danger-full-access",
@@ -83,7 +83,11 @@ def prepare(
 
     codex.ensure_daemon(log)
     client = Client.connect()
-    document = client.start_thread(path, settings or {})
+    try:
+        document = client.start_thread(path, settings or {})
+    except Exception:
+        client.close()
+        raise
     client.set_thread_name(document["id"], name)
     # Written to disk before any ending begins, so `codex resume <id>` works
     # on a Codex thread whose first turn has not happened yet (attach's).

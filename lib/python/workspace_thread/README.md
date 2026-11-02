@@ -156,6 +156,12 @@ the prompt, or a `ValueError` when there is none to send. An Imp calls
 `prepare` with `UNATTENDED_SETTINGS`, adding a `model` or `config` when its
 Manifest configures one, and ends with `run_turn`.
 
+All entries explicitly default to `model: gpt-6-sol` and
+`serviceTier: default`, independent of daemon or UI preferences. Library
+callers may supply explicit overrides in `settings`. The launcher checks
+the resolved model and tier in the daemon's `thread/start` response; a
+mismatch stops the launch before any opening turn and reports the thread ID.
+
 What the launcher guarantees by the time any ending begins:
 
 - A worktree of the workspace, on no branch, exists at `.workspace-threads/<slug>`,
@@ -367,7 +373,8 @@ progress, blockers, and completion through Codex's native messaging tool.
 The result contains `thread_id`, `turn_id`, `name` (the typed title), and
 `worktree` (ending in the title's slug) after the opening turn starts.
 
-The tool's ending is detach under the user's Codex defaults, as
+The tool's ending is detach with the model and tier defaults above and the
+user's approval and sandbox defaults, as
 `workspace-thread new --detach` is; its failures are those in What
 workspace_thread commits to, surfaced as the tool's error.
 
