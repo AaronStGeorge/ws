@@ -23,8 +23,8 @@ metadata:
 | **Binary is `br`** | NEVER `bd` (that is the old Go version) |
 | **ALWAYS use `--json`** | Structured output for parsing; `--format toon` for reduced tokens |
 | **NEVER run bare `bv`** | Blocks session in interactive TUI mode |
-| **Sync is EXPLICIT** | `br sync --flush-only` exports DB to JSONL only |
-| **Git is YOUR job** | br only touches `.beads/` -- you must `git add .beads/ && git commit` |
+| **Sync is `br sync`, publish is git** | `br sync` moves data between the DB and `issues.jsonl` only; both directions run automatically around every command |
+| **Git is YOUR job, inside `.beads/`** | `.beads/` is a nested worktree of the `beads-sync` branch ([docs/beads.md](../../../docs/beads.md)); publish with `git -C .beads ...`, never `git add .beads/` from the main checkout, where it is gitignored |
 | **No cycles allowed** | `br dep cycles` must return empty |
 | **Resolve actor at runtime** | Use `ACTOR="${BR_ACTOR:-assistant}"` and pass `--actor "$ACTOR"` |
 
@@ -44,9 +44,9 @@ br update --actor "$ACTOR" <id> --status in_progress
 # 4. Complete
 br close --actor "$ACTOR" <id> --reason "Implemented X"
 
-# 5. Sync to git (EXPLICIT!)
-br sync --flush-only
-git add .beads/ && git commit -m "feat: X (<id>)"
+# 5. Publish (br never runs git; .beads/ is its own worktree)
+git -C .beads pull --rebase
+git -C .beads add -A && git -C .beads commit -m "feat: X (<id>)" && git -C .beads push
 ```
 
 ## Essential Commands
@@ -141,24 +141,32 @@ br comments add --actor "$ACTOR" <id> --message "Triage note" --json
 br comments list <id> --json
 ```
 
-### Sync (EXPLICIT -- never automatic)
+### Sync
+
+`br sync` only moves data between the SQLite DB and `issues.jsonl`. With the
+defaults (`sync.auto_flush` and `sync.auto_import` on) br exports after every
+write and imports a newer JSONL before every command, so these are for
+checking and for repair:
 
 ```bash
-br sync --flush-only                 # Export DB to JSONL (before git commit)
-br sync --import-only                # Import JSONL to DB (after git pull)
 br sync --status                     # Check sync status
+br sync --flush-only                 # Force export DB to JSONL
+br sync --import-only                # Force import JSONL to DB (after a pull br missed)
+br sync --merge                      # Three-way merge after a pull conflicts in issues.jsonl
 ```
 
-Workflow after making changes:
+Moving beads between machines is a git round trip inside `.beads/`, which is
+a nested worktree of the orphan `beads-sync` branch (see
+[docs/beads.md](../../../docs/beads.md)):
+
 ```bash
-br sync --flush-only
-git add .beads/ && git commit -m "Update issues"
+git -C .beads pull --rebase
+git -C .beads add -A && git -C .beads commit -m "Update issues" && git -C .beads push
 ```
 
-Workflow after pulling:
+A fresh clone with no `.beads/` attaches the store with:
 ```bash
-git pull
-br sync --import-only
+git fetch origin beads-sync && git worktree add .beads beads-sync
 ```
 
 ### System and Diagnostics
@@ -241,11 +249,9 @@ release_file_reservations(...)
 Before ending any work session:
 
 ```bash
-git pull --rebase
-br sync --flush-only
-git add .beads/ && git commit -m "Update issues"
-git push
-git status  # MUST show "up to date with origin"
+git -C .beads pull --rebase
+git -C .beads add -A && git -C .beads commit -m "Update issues" && git -C .beads push
+git -C .beads status -sb  # MUST show no changes and not "ahead"
 ```
 
 ## Standard Agent Workflow (Full)
@@ -274,10 +280,9 @@ br close --actor "$ACTOR" <id> --reason "Implemented X in commit abc123"
 br ready --json
 br blocked --json
 
-# 7. Sync to git
-br sync --flush-only
-git add .beads/ && git commit -m "feat: X (<id>)"
-git push
+# 7. Publish
+git -C .beads pull --rebase
+git -C .beads add -A && git -C .beads commit -m "feat: X (<id>)" && git -C .beads push
 ```
 
 ## Triage Decision Matrix
@@ -331,10 +336,10 @@ which br                     # Verify br is installed
 
 **"Database locked"**: Check for other `br` processes with `pgrep -f "br "`.
 
-**Worktree error** (`'main' is already checked out`):
+**`.beads/` missing** (fresh clone): the store is a nested worktree of the
+`beads-sync` branch, not part of `main`:
 ```bash
-git branch beads-sync main
-br config set sync.branch beads-sync
+git fetch origin beads-sync && git worktree add .beads beads-sync
 ```
 
 **Verbose debugging:**

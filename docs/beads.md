@@ -7,11 +7,31 @@ it: what a bead must carry, how a spec and its tickets relate, and what
 belongs in bead text. `/to-spec` and `/to-tickets` write beads by these
 conventions; workspace threads and Imps read them.
 
-## The store is local
+## The store syncs on its own branch
 
-`.beads/` is gitignored, so the store lives on this machine only. A bead id
-(`lemonade-ws-NNN`) means nothing in another clone, and the git sync step the
-br skill describes does not apply here: there is nothing to flush or commit.
+`.beads/` is a nested git worktree of the orphan branch `beads-sync`. That
+branch tracks `issues.jsonl`, `config.yaml`, `metadata.json` and br's own
+`.gitignore`, nothing else. The main checkout ignores `.beads/` entirely, so
+bead edits never appear in `main`'s history, and the SQLite database,
+`.br_history/`, `.br_recovery/` and `artifacts/` stay on the machine that
+made them.
+
+`br` exports `issues.jsonl` after every write and imports a newer one before
+the next command (`sync.auto_flush` and `sync.auto_import`, both on), so
+moving beads between machines is a git round trip inside `.beads/`:
+
+```bash
+git -C .beads pull --rebase
+git -C .beads add -A && git -C .beads commit -m "Update beads"
+git -C .beads push
+```
+
+A clone without a store attaches one with
+`git fetch origin beads-sync && git worktree add .beads beads-sync`. If
+`br` does not pick up a pulled `issues.jsonl`, `br sync --import-only`
+forces it; when both machines changed the same bead between syncs,
+`br sync --merge` resolves it as the br skill describes.
+
 Resolve the actor as the br skill says, `ACTOR="${BR_ACTOR:-assistant}"`,
 and pass `--actor "$ACTOR"` on every write.
 

@@ -47,17 +47,19 @@ br config get id.prefix
 br sync --import-only --skip-prefix-validation
 ```
 
-### Worktree Error
+### Missing or Detached `.beads/`
 
-If you get `failed to create worktree: 'main' is already checked out`:
+`.beads/` is a nested git worktree of the orphan `beads-sync` branch; `main`
+gitignores it. br has no `sync.branch` setting; the branch is plain git.
+
+If a clone has no `.beads/`:
 
 ```bash
-git branch beads-sync main
-git push -u origin beads-sync
-br config set sync.branch beads-sync
+git fetch origin beads-sync && git worktree add .beads beads-sync
 ```
 
-Always use a dedicated sync branch that you never check out directly.
+If `git -C .beads status` fails with a worktree error after the checkout was
+moved, run `git worktree repair .beads` from the main checkout.
 
 ### Sync Issues After Git Merge
 

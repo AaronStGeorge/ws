@@ -22,5 +22,5 @@ build/
 # Claude worktrees
 .claude/worktrees/
 
-# Local issue tracker state
+# Issue tracker store: a nested worktree of the beads-sync branch (docs/beads.md)
 .beads/

@@ -30,12 +30,15 @@ output:
   color: true
   date_format: "%Y-%m-%d"
 
-# Sync behavior
+# Sync behavior (defaults shown; `br config schema` lists every key)
 sync:
-  auto_import: false
-  auto_flush: false
-  branch: beads-sync  # Use dedicated sync branch
+  auto_import: true   # Import a newer issues.jsonl before each command
+  auto_flush: true    # Export issues.jsonl after each write
 ```
+
+The branch that carries `issues.jsonl` is not a br setting. In this workspace
+`.beads/` is a nested worktree of the `beads-sync` branch; see
+[docs/beads.md](../../../../docs/beads.md).
 
 ---
 

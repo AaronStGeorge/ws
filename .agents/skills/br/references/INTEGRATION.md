@@ -107,10 +107,9 @@ br update --actor "$ACTOR" <id> --status in_progress --claim
 # 5. Complete
 br close --actor "$ACTOR" <id> --reason "Implemented feature X"
 
-# 6. Sync to git
-br sync --flush-only
-git add .beads/
-git commit -m "feat: implement X (<id>)"
+# 6. Publish (inside the .beads/ worktree; br never runs git)
+git -C .beads pull --rebase
+git -C .beads add -A && git -C .beads commit -m "feat: implement X (<id>)" && git -C .beads push
 ```
 
 ---
@@ -120,11 +119,9 @@ git commit -m "feat: implement X (<id>)"
 Before ending any session:
 
 ```bash
-git pull --rebase
-br sync --flush-only
-git add .beads/ && git commit -m "Update issues"
-git push
-git status  # MUST show "up to date with origin"
+git -C .beads pull --rebase
+git -C .beads add -A && git -C .beads commit -m "Update issues" && git -C .beads push
+git -C .beads status -sb  # MUST show no changes and not "ahead"
 ```
 
 ---
