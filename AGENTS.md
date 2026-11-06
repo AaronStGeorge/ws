@@ -16,12 +16,15 @@ paths in the subagent's prompt so it reads them too.
 In plan mode, when working on a new feature, run the `requirements-cop` skill on
 the drafted requirements before designing against them.
 
-## Issue tracking
+## Agent skills
 
-Work is tracked as beads with `br`. Read [docs/beads.md](docs/beads.md) for
-how this workspace uses them: the `sourceset:<name>` label, epic beads that
-carry specs, and blocking edges between tickets. `/to-spec`, `/spec-review`
-and `/to-tickets` write beads by those conventions.
+### Issue tracker
+
+Beads track agent execution; GitHub tickets track high-level human work.
+Publish or modify GitHub tickets only when explicitly requested.
+
+See [issue tracking](docs/agents/issue-tracker.md) for the distinction
+and workflow, and [bead conventions](docs/beads.md) for agent execution.
 
 ## Delegating workspace work
 

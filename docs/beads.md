@@ -1,11 +1,16 @@
 # Beads in this workspace
 
-Work in this workspace is tracked as beads: issues in the `br` store under
-`.beads/` in the main checkout. The [br skill](../.agents/skills/br/SKILL.md)
-is the manual for the tool itself. This document is how this workspace uses
-it: what a bead must carry, how a spec and its tickets relate, and what
-belongs in bead text. `/to-spec` and `/to-tickets` write beads by these
-conventions; workspace threads and Imps read them.
+GitHub tickets track high-level human work. Beads track agent execution
+and dependencies in the `br` store under `.beads/` in the main checkout.
+Their relationship need not be one-to-one. See
+[issue tracking](agents/issue-tracker.md) for the workflow and publishing
+rules.
+
+The [br skill](../.agents/skills/br/SKILL.md) is the manual for the tool
+itself. This document is how this workspace uses it: what a bead must
+carry, how a spec and its implementation beads relate, and what belongs in
+bead text. `/to-spec` and `/to-tickets` write beads by these conventions;
+workspace threads and Imps read them.
 
 ## The store syncs on its own branch
 
@@ -60,12 +65,12 @@ of the system for readers, through the lens, and may be written before the spec,
 during it, or as one of its tasks. The two serve different readers and
 neither stands in for the other.
 
-Tickets are task beads that are children of the epic (`--parent <epic>`).
-Each ticket blocks the epic (`br dep add <epic> <ticket>`), and tickets block
+Implementation beads are children of the epic (`--parent <epic>`).
+Each child blocks the epic (`br dep add <epic> <child>`), and beads block
 each other where one genuinely gates another. `br ready` is therefore the
-frontier: it lists tickets whose blockers are closed, and lists the epic only
-once every ticket has closed. The orchestrator owns the epic and closes it;
-nothing that works a ticket closes or edits the epic.
+frontier: it lists beads whose blockers are closed, and lists the epic only
+once every child has closed. The orchestrator owns the epic and closes it;
+nothing that works a child bead closes or edits the epic.
 
 ## Paths and code in bead text
 

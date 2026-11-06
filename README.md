@@ -11,6 +11,12 @@ Except rather than horses, agents are zipping around — consuming tokens, farti
 _How_ the agents are orchestrated and go about actually accomplishing things has been changing pretty frequently.
 You'll need to look in `.agents/skills` to get a handle on how things work at the moment.
 
+GitHub tickets track high-level human work. [Beads](docs/beads.md) track
+agent execution and dependencies. Their relationship need not be one-to-one.
+
+See [issue tracking](docs/agents/issue-tracker.md) for the workflow
+and publishing rules.
+
 What goes into `sources/` is a *sourceset*, `sourcesets/<name>/sourceset.json`; `python scripts/ws_load.py <name>` fills the main checkout's `sources/` by hand, and [lib/python/sourceset/README.md](lib/python/sourceset/README.md) is its record.
 A piece of work gets a *workspace thread*: `workspace-thread new <bead-id>` (or `workspace-thread new --name <title> --sourceset <name>`) cuts a worktree of this clone under `.workspace-threads/`, loads the sourceset into it, and opens a Codex thread there that shows in Codex's agent command center beside everything else running; `workspace-thread new ... --detach` starts one without attaching, and `--prompt TEXT` gives either form its first turn.
 Imps run their agents the same way.
