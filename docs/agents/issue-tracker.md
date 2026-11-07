@@ -54,8 +54,13 @@ the actual project view; issue-side membership alone is insufficient.
 
 ## Thread names
 
-Name ticket-grounded threads after the GitHub ticket title. Append
-" - <focus>" when a thread addresses a particular part or question.
+Name ticket-grounded threads with the GitHub issue number in square brackets,
+followed by the ticket title: `[126] Ticket title`. Append ` - <focus>` when
+a thread addresses a particular part or question:
+
+```text
+[126] Evaluate inserting GPU repack kernels when layout demand changes - storage reuse
+```
 
 Include the ticket URL and relevant bead IDs in the thread's context.
 Threads may also be grounded directly in beads without a GitHub ticket.
