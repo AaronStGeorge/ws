@@ -48,11 +48,14 @@ request. Do not ask again for each routine step within its scope.
 Use descriptive titles without bracketed tags. Do not add labels unless
 requested.
 
-When creating a ticket, include only a Problem section describing what
-we are trying to accomplish and why.
+Every ticket must include a Problem section describing what we are trying
+to accomplish and why.
 
-Approach and Result sections can be populated when the ticket is
-completed, recording how the problem was solved and what was delivered.
+An Approach section is optional and can capture known or evolving details
+about how the problem is being solved.
+
+A Result section belongs only on completed tickets and records what was
+actually delivered.
 
 Use native parent/sub-issue relationships when a hierarchy is requested.
 Set the requested project status and verify that new tickets appear in
