@@ -1,0 +1,1050 @@
+{
+  "shape": {
+    "K": 14336,
+    "N": 4096,
+    "model_weight_count": 16
+  },
+  "gpu": "RX 7900 XTX gfx1100 GPU-fc2143878bea4591",
+  "llama_commit": "b7b75b89d60b5008c9503a71154e63797209a9b7",
+  "hrx_runtime_commit": "82214dfb029975205d1c3a59164b678e2e21fc41",
+  "tool_sha256": {
+    "loom_link": "aa1ac31f3aa0271ba1af28d826d69bcdc6c854472df53a364c010ad7f0a4d7a7",
+    "loom_benchmark": "3a7620a40bd7bc701e66847d5037363fe0f56cecf3179bba40b176af9f2a4ab4"
+  },
+  "source_and_fixture_sha256": {
+    "prepare.py": "f69f9a0219d5892d0d2ebe28acc962b6d604578aa9ffdc9d8365e3389c9a57f4",
+    "run.sh": "8dd197d9b2d8935c5d5c439d3528332c7b29166faf3f8c39b50eb0021d0166d0",
+    "summarize.py": "5a0c00dfc7a5b386dfce8a42d173182bae92affd350af9e900ce36432d8873fb",
+    "qwen-row64.patch": "9088065522d4a9a64c14c8d0fbb9a46e0baa57f9373e9ee5e08ce0dd8de22156",
+    "llama-native.patch": "de568391522468ffe3ac5abc4287076aa1e95ec87293b0280073c2fa8f91e374",
+    "qwen_native.json": "eef22b8cab9be3ec58097fd055f84c39d1b88091770df8b88c7d52e76cc88bf5",
+    "source-qwen_native/ggml/src/ggml-hrx/benchmarks/loom/qwen_native.loom": "86f0dc2e1dff7c7eb8db1a63b288d48fc2ccda82f69735816c598bfcece4b1f6",
+    "qwen_row64.json": "da602a7a25eabf004f69b682c3bcbe146a44773bd15a7b0b1d9ac8453f934d15",
+    "source-qwen_row64/ggml/src/ggml-hrx/benchmarks/loom/qwen_row64.loom": "44bc626e7377fb6baf2a20326bf188d2d438dae1941d4083c9e40a237c30788c",
+    "llama_native.json": "e0ab888f3c35e9bd9c741e656e3cd73e99687334aa3e8f85520838627b010d8e",
+    "source-llama_native/ggml/src/ggml-hrx/benchmarks/loom/llama_native.loom": "82c9417ac487760ff5138a3200a718ffee5ff3341db6441e1f7d29bc3d741301",
+    "llama_row64.json": "1795a57b4732e875dce596670edd4f4a274386cda86a6378cc49bac9fddba300",
+    "source-llama_row64/ggml/src/ggml-hrx/benchmarks/loom/llama_row64.loom": "d536ff11398038c47e5499b92475b05c0b6ceab765a1d1027d5fa7a31c23fa26",
+    "source-qwen_native/ggml/src/ggml-hrx/kernel-corpus/kernels/loom-libs/motifs/matmul/q4_q8_1_x4_dense.loom": "b5c35adc324b9c044847f98bae65a2f3eb6af1d00690238e3803c18f0701b3f8",
+    "source-qwen_native/ggml/src/ggml-hrx/kernel-corpus/kernels/loom-libs/motifs/matmul/q4_q8_1_x4_decode.loom": "d312e6378ea97a795920bf0cf0847185e98915cb30abc644e9f89d19d07bba13",
+    "source-qwen_row64/ggml/src/ggml-hrx/kernel-corpus/kernels/loom-libs/motifs/matmul/q4_q8_1_x4_dense.loom": "9a350fbcd7763e4f84c98daf65f710f8848578bf33fae87418d29675f95e6cf9",
+    "source-qwen_row64/ggml/src/ggml-hrx/kernel-corpus/kernels/loom-libs/motifs/matmul/q4_q8_1_x4_decode.loom": "f7e73a349ab4442bd815de26796781f8c421ab2263eb142efe89d5c381e90281",
+    "source-llama_native/ggml/src/ggml-hrx/kernel-corpus/kernels/loom-libs/motifs/matmul/vector_activation.loom": "f93fd110596dba81a83ddd7d7290cc23ca366a453203c57935d2e40b0945b736",
+    "source-llama_row64/ggml/src/ggml-hrx/kernel-corpus/kernels/loom-libs/motifs/matmul/vector_activation.loom": "802e6424b8c6c8aeb618ce5145d760776c7ccdbd227830c8f25a0234398a32f1",
+    "q8-activation.npy": "7dbbdca871500922565be938bce584f24674f5f9eced2f1cbc0946ec0323ef65",
+    "q4native-weight.npy": "558002d3a952099fc50543dd59438693949cd797d1b94e3d1624ab50fe99aaac",
+    "q4packed-weight.npy": "7e7747dfb5bc8d45d8609127fbac17e41c0e0e2e7d95c406ff12b7863e708303"
+  },
+  "probes": {
+    "qwen_native": {
+      "result": "probe-qwen_native-ring1-trial0/qwen_native/results.json",
+      "result_sha256": "29bebc64a6030251ed6caf781b4511b9a233bc70fb878948e9cb3facbdb4b021",
+      "output": "probe-qwen_native-ring1-trial0/outputs/qwen_native-output.npy",
+      "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+      "nonzero_output_count": 4096,
+      "timing_ns": {
+        "min": 102464,
+        "p50": 102464,
+        "p90": 102464,
+        "mean": 102464.0,
+        "count": 1
+      },
+      "measured_batches": 1,
+      "measured_dispatches": 1,
+      "binding_set_bytes": 33062656,
+      "binding_ring_bytes": 33062656,
+      "workgroup_count": {
+        "x": 512,
+        "y": 1,
+        "z": 1
+      },
+      "workgroup_size": {
+        "x": 256,
+        "y": 1,
+        "z": 1
+      },
+      "subgroup_size": 32,
+      "workgroup_storage_bytes": 0
+    },
+    "qwen_row64": {
+      "result": "probe-qwen_row64-ring1-trial0/qwen_row64/results.json",
+      "result_sha256": "5aefdefddc73e2ecef44becdeb721e3d75cb3087d02e7d9290177288ed303645",
+      "output": "probe-qwen_row64-ring1-trial0/outputs/qwen_row64-output.npy",
+      "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+      "nonzero_output_count": 4096,
+      "timing_ns": {
+        "min": 97036,
+        "p50": 97036,
+        "p90": 97036,
+        "mean": 97036.0,
+        "count": 1
+      },
+      "measured_batches": 1,
+      "measured_dispatches": 1,
+      "binding_set_bytes": 33062656,
+      "binding_ring_bytes": 33062656,
+      "workgroup_count": {
+        "x": 512,
+        "y": 1,
+        "z": 1
+      },
+      "workgroup_size": {
+        "x": 256,
+        "y": 1,
+        "z": 1
+      },
+      "subgroup_size": 32,
+      "workgroup_storage_bytes": 0
+    },
+    "llama_native": {
+      "result": "probe-llama_native-ring1-trial0/llama_native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+      "result_sha256": "0c7564b08117ded54b1fbd8e4c1dd1762da494d3ad2c5de94873d5ac418d3257",
+      "output": "probe-llama_native-ring1-trial0/outputs/llama_native-output.npy",
+      "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+      "nonzero_output_count": 4096,
+      "timing_ns": {
+        "min": 95974,
+        "p50": 95974,
+        "p90": 95974,
+        "mean": 95974.0,
+        "count": 1
+      },
+      "measured_batches": 1,
+      "measured_dispatches": 1,
+      "binding_set_bytes": 33111808,
+      "binding_ring_bytes": 33111808,
+      "workgroup_count": {
+        "x": 512,
+        "y": 1,
+        "z": 1
+      },
+      "workgroup_size": {
+        "x": 128,
+        "y": 1,
+        "z": 1
+      },
+      "subgroup_size": 64,
+      "workgroup_storage_bytes": 160
+    },
+    "llama_row64": {
+      "result": "probe-llama_row64-ring1-trial0/llama_row64_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+      "result_sha256": "4a20be9014fcebca0cfe8826091aae1f85892330cb8af7ba09f94a9f03646278",
+      "output": "probe-llama_row64-ring1-trial0/outputs/llama_row64-output.npy",
+      "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+      "nonzero_output_count": 4096,
+      "timing_ns": {
+        "min": 92459,
+        "p50": 92459,
+        "p90": 92459,
+        "mean": 92459.0,
+        "count": 1
+      },
+      "measured_batches": 1,
+      "measured_dispatches": 1,
+      "binding_set_bytes": 33111808,
+      "binding_ring_bytes": 33111808,
+      "workgroup_count": {
+        "x": 512,
+        "y": 1,
+        "z": 1
+      },
+      "workgroup_size": {
+        "x": 128,
+        "y": 1,
+        "z": 1
+      },
+      "subgroup_size": 64,
+      "workgroup_storage_bytes": 160
+    }
+  },
+  "probe_differences": {
+    "qwen_layout": {
+      "max_abs": 0.0,
+      "rms": 0.0,
+      "relative_rms": 0.0
+    },
+    "llama_layout": {
+      "max_abs": 0.0,
+      "rms": 0.0,
+      "relative_rms": 0.0
+    },
+    "native_mapping": {
+      "max_abs": 0.00390625,
+      "rms": 0.001017809729091823,
+      "relative_rms": 2.123729530012497e-07
+    },
+    "row64_mapping": {
+      "max_abs": 0.00390625,
+      "rms": 0.001017809729091823,
+      "relative_rms": 2.123729530012497e-07
+    }
+  },
+  "experiments": {
+    "ring1": {
+      "trials": [
+        {
+          "trial": 0,
+          "cells": {
+            "qwen_native": {
+              "result": "measure-qwen_native-ring1-trial0/qwen_native/results.json",
+              "result_sha256": "a5fa448a56e66c61e468eccb73d70f4bc551ff8ca82b7063c44887c5033b217e",
+              "output": "measure-qwen_native-ring1-trial0/outputs/qwen_native-output.npy",
+              "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 15125,
+                "p50": 15772,
+                "p90": 16588,
+                "mean": 16020.265,
+                "count": 98
+              },
+              "measured_batches": 98,
+              "measured_dispatches": 6272,
+              "binding_set_bytes": 33062656,
+              "binding_ring_bytes": 33062656,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 256,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 32,
+              "workgroup_storage_bytes": 0
+            },
+            "qwen_row64": {
+              "result": "measure-qwen_row64-ring1-trial0/qwen_row64/results.json",
+              "result_sha256": "2f576820d4439fa1d792c23274219e529b84df01c15d336c16bb4c182ad901dd",
+              "output": "measure-qwen_row64-ring1-trial0/outputs/qwen_row64-output.npy",
+              "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 21917,
+                "p50": 25226,
+                "p90": 27744,
+                "mean": 25650.146,
+                "count": 130
+              },
+              "measured_batches": 130,
+              "measured_dispatches": 8320,
+              "binding_set_bytes": 33062656,
+              "binding_ring_bytes": 33062656,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 256,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 32,
+              "workgroup_storage_bytes": 0
+            },
+            "llama_native": {
+              "result": "measure-llama_native-ring1-trial0/llama_native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+              "result_sha256": "087b0aff4089518d48c5c8ae2f2842801c1762eeb43fce214387355336c46c94",
+              "output": "measure-llama_native-ring1-trial0/outputs/llama_native-output.npy",
+              "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 26526,
+                "p50": 28217,
+                "p90": 30363,
+                "mean": 28546.812,
+                "count": 80
+              },
+              "measured_batches": 80,
+              "measured_dispatches": 5120,
+              "binding_set_bytes": 33111808,
+              "binding_ring_bytes": 33111808,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 128,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 64,
+              "workgroup_storage_bytes": 160
+            },
+            "llama_row64": {
+              "result": "measure-llama_row64-ring1-trial0/llama_row64_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+              "result_sha256": "c4b22b5d9a2508ca3602354918a8991f2692019e6fa78dad70e50930abe8542a",
+              "output": "measure-llama_row64-ring1-trial0/outputs/llama_row64-output.npy",
+              "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 26069,
+                "p50": 27720,
+                "p90": 30432,
+                "mean": 28319.982,
+                "count": 56
+              },
+              "measured_batches": 56,
+              "measured_dispatches": 3584,
+              "binding_set_bytes": 33111808,
+              "binding_ring_bytes": 33111808,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 128,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 64,
+              "workgroup_storage_bytes": 160
+            }
+          },
+          "qwen_row64_minus_native_ns": 9454,
+          "llama_row64_minus_native_ns": -497,
+          "interaction_ns": -9951,
+          "output_differences": {
+            "qwen_layout": {
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "relative_rms": 0.0
+            },
+            "llama_layout": {
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "relative_rms": 0.0
+            }
+          }
+        },
+        {
+          "trial": 1,
+          "cells": {
+            "qwen_native": {
+              "result": "measure-qwen_native-ring1-trial1/qwen_native/results.json",
+              "result_sha256": "62aac8b6ed4d6bb63e93b95f5db4d9a5ad2acc60b287071210371841160c8b42",
+              "output": "measure-qwen_native-ring1-trial1/outputs/qwen_native-output.npy",
+              "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 15115,
+                "p50": 15852,
+                "p90": 16563,
+                "mean": 16069.378,
+                "count": 98
+              },
+              "measured_batches": 98,
+              "measured_dispatches": 6272,
+              "binding_set_bytes": 33062656,
+              "binding_ring_bytes": 33062656,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 256,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 32,
+              "workgroup_storage_bytes": 0
+            },
+            "qwen_row64": {
+              "result": "measure-qwen_row64-ring1-trial1/qwen_row64/results.json",
+              "result_sha256": "089c4ea0ded62c0945f85c1aa75b2074dd02d2d7ffcee5e49291f7c99d874bab",
+              "output": "measure-qwen_row64-ring1-trial1/outputs/qwen_row64-output.npy",
+              "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 22917,
+                "p50": 25290,
+                "p90": 26865,
+                "mean": 25718.262,
+                "count": 61
+              },
+              "measured_batches": 61,
+              "measured_dispatches": 3904,
+              "binding_set_bytes": 33062656,
+              "binding_ring_bytes": 33062656,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 256,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 32,
+              "workgroup_storage_bytes": 0
+            },
+            "llama_native": {
+              "result": "measure-llama_native-ring1-trial1/llama_native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+              "result_sha256": "4dba3ed74ac84e1bad159e4115744908ecd19c1a51a72bb5fb0e3cc39fbc037e",
+              "output": "measure-llama_native-ring1-trial1/outputs/llama_native-output.npy",
+              "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 25102,
+                "p50": 28178,
+                "p90": 30685,
+                "mean": 28589.371,
+                "count": 70
+              },
+              "measured_batches": 70,
+              "measured_dispatches": 4480,
+              "binding_set_bytes": 33111808,
+              "binding_ring_bytes": 33111808,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 128,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 64,
+              "workgroup_storage_bytes": 160
+            },
+            "llama_row64": {
+              "result": "measure-llama_row64-ring1-trial1/llama_row64_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+              "result_sha256": "f881faeaeb4adbb953fcc03575562ac23c866ec50bb86849b1f7d790c5855a0c",
+              "output": "measure-llama_row64-ring1-trial1/outputs/llama_row64-output.npy",
+              "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 24854,
+                "p50": 27559,
+                "p90": 30238,
+                "mean": 28075.036,
+                "count": 56
+              },
+              "measured_batches": 56,
+              "measured_dispatches": 3584,
+              "binding_set_bytes": 33111808,
+              "binding_ring_bytes": 33111808,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 128,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 64,
+              "workgroup_storage_bytes": 160
+            }
+          },
+          "qwen_row64_minus_native_ns": 9438,
+          "llama_row64_minus_native_ns": -619,
+          "interaction_ns": -10057,
+          "output_differences": {
+            "qwen_layout": {
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "relative_rms": 0.0
+            },
+            "llama_layout": {
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "relative_rms": 0.0
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "cells": {
+            "qwen_native": {
+              "result": "measure-qwen_native-ring1-trial2/qwen_native/results.json",
+              "result_sha256": "09b053a105c252c7d5fe6e936d788b290e30bbc3882920bb0d5400ba3745a7a6",
+              "output": "measure-qwen_native-ring1-trial2/outputs/qwen_native-output.npy",
+              "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 15227,
+                "p50": 15950,
+                "p90": 16894,
+                "mean": 16169.546,
+                "count": 97
+              },
+              "measured_batches": 97,
+              "measured_dispatches": 6208,
+              "binding_set_bytes": 33062656,
+              "binding_ring_bytes": 33062656,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 256,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 32,
+              "workgroup_storage_bytes": 0
+            },
+            "qwen_row64": {
+              "result": "measure-qwen_row64-ring1-trial2/qwen_row64/results.json",
+              "result_sha256": "0066b306671deba0a196d0dd6d8ae3fd0f3fc8caab2a94bdfa1eaeca54bad963",
+              "output": "measure-qwen_row64-ring1-trial2/outputs/qwen_row64-output.npy",
+              "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 20922,
+                "p50": 25358,
+                "p90": 27230,
+                "mean": 25607.694,
+                "count": 62
+              },
+              "measured_batches": 62,
+              "measured_dispatches": 3968,
+              "binding_set_bytes": 33062656,
+              "binding_ring_bytes": 33062656,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 256,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 32,
+              "workgroup_storage_bytes": 0
+            },
+            "llama_native": {
+              "result": "measure-llama_native-ring1-trial2/llama_native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+              "result_sha256": "d5b07327778c407b4bf930a9f297b2c7f830b2051f078865476aaf80fbecde0c",
+              "output": "measure-llama_native-ring1-trial2/outputs/llama_native-output.npy",
+              "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 26435,
+                "p50": 28504,
+                "p90": 30160,
+                "mean": 28597.036,
+                "count": 55
+              },
+              "measured_batches": 55,
+              "measured_dispatches": 3520,
+              "binding_set_bytes": 33111808,
+              "binding_ring_bytes": 33111808,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 128,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 64,
+              "workgroup_storage_bytes": 160
+            },
+            "llama_row64": {
+              "result": "measure-llama_row64-ring1-trial2/llama_row64_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+              "result_sha256": "841df1a63e3cad32aedbcec8be1cd90bdd6eb2fd8c9a6124bef8c1df114b69de",
+              "output": "measure-llama_row64-ring1-trial2/outputs/llama_row64-output.npy",
+              "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 25350,
+                "p50": 27837,
+                "p90": 30611,
+                "mean": 28542.533,
+                "count": 60
+              },
+              "measured_batches": 60,
+              "measured_dispatches": 3840,
+              "binding_set_bytes": 33111808,
+              "binding_ring_bytes": 33111808,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 128,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 64,
+              "workgroup_storage_bytes": 160
+            }
+          },
+          "qwen_row64_minus_native_ns": 9408,
+          "llama_row64_minus_native_ns": -667,
+          "interaction_ns": -10075,
+          "output_differences": {
+            "qwen_layout": {
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "relative_rms": 0.0
+            },
+            "llama_layout": {
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "relative_rms": 0.0
+            }
+          }
+        }
+      ],
+      "median_p50_ns_by_cell": {
+        "qwen_native": 15852,
+        "qwen_row64": 25290,
+        "llama_native": 28217,
+        "llama_row64": 27720
+      },
+      "median_qwen_row64_minus_native_ns": 9438,
+      "median_llama_row64_minus_native_ns": -619,
+      "median_interaction_ns": -10057
+    },
+    "ring32": {
+      "trials": [
+        {
+          "trial": 0,
+          "cells": {
+            "qwen_native": {
+              "result": "measure-qwen_native-ring32-trial0/qwen_native/results.json",
+              "result_sha256": "c8c69c650e7b470cc114d22046e555a9b307ca24e61346aac3950732b6f9cd81",
+              "output": "measure-qwen_native-ring32-trial0/outputs/qwen_native-output.npy",
+              "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 39400,
+                "p50": 40358,
+                "p90": 40779,
+                "mean": 40298.436,
+                "count": 39
+              },
+              "measured_batches": 39,
+              "measured_dispatches": 2496,
+              "binding_set_bytes": 33062656,
+              "binding_ring_bytes": 1058004992,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 256,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 32,
+              "workgroup_storage_bytes": 0
+            },
+            "qwen_row64": {
+              "result": "measure-qwen_row64-ring32-trial0/qwen_row64/results.json",
+              "result_sha256": "284e70188b86e2dd8ee121c41932bcdcadb870b38d3539ffe6cea5a43f7ee4ed",
+              "output": "measure-qwen_row64-ring32-trial0/outputs/qwen_row64-output.npy",
+              "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 45775,
+                "p50": 46551,
+                "p90": 48065,
+                "mean": 46897.676,
+                "count": 34
+              },
+              "measured_batches": 34,
+              "measured_dispatches": 2176,
+              "binding_set_bytes": 33062656,
+              "binding_ring_bytes": 1058004992,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 256,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 32,
+              "workgroup_storage_bytes": 0
+            },
+            "llama_native": {
+              "result": "measure-llama_native-ring32-trial0/llama_native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+              "result_sha256": "d7fd499333326842cef73a07c2e5f9ebaa79877e338bad838fc9846a3a6466e4",
+              "output": "measure-llama_native-ring32-trial0/outputs/llama_native-output.npy",
+              "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 41170,
+                "p50": 41889,
+                "p90": 44593,
+                "mean": 42818.74,
+                "count": 50
+              },
+              "measured_batches": 50,
+              "measured_dispatches": 3200,
+              "binding_set_bytes": 33111808,
+              "binding_ring_bytes": 1059577856,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 128,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 64,
+              "workgroup_storage_bytes": 160
+            },
+            "llama_row64": {
+              "result": "measure-llama_row64-ring32-trial0/llama_row64_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+              "result_sha256": "38c64d0b231a98df73bcafeb4ea0788f326d0d0afd102fc006557a62fdc73e05",
+              "output": "measure-llama_row64-ring32-trial0/outputs/llama_row64-output.npy",
+              "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 42614,
+                "p50": 43056,
+                "p90": 44305,
+                "mean": 43347.595,
+                "count": 37
+              },
+              "measured_batches": 37,
+              "measured_dispatches": 2368,
+              "binding_set_bytes": 33111808,
+              "binding_ring_bytes": 1059577856,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 128,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 64,
+              "workgroup_storage_bytes": 160
+            }
+          },
+          "qwen_row64_minus_native_ns": 6193,
+          "llama_row64_minus_native_ns": 1167,
+          "interaction_ns": -5026,
+          "output_differences": {
+            "qwen_layout": {
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "relative_rms": 0.0
+            },
+            "llama_layout": {
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "relative_rms": 0.0
+            }
+          }
+        },
+        {
+          "trial": 1,
+          "cells": {
+            "qwen_native": {
+              "result": "measure-qwen_native-ring32-trial1/qwen_native/results.json",
+              "result_sha256": "56781863e2b4d684e395e30efa8fe1953906537f1c8e2212f0f784b5149ca0da",
+              "output": "measure-qwen_native-ring32-trial1/outputs/qwen_native-output.npy",
+              "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 39439,
+                "p50": 40371,
+                "p90": 40485,
+                "mean": 40220.538,
+                "count": 39
+              },
+              "measured_batches": 39,
+              "measured_dispatches": 2496,
+              "binding_set_bytes": 33062656,
+              "binding_ring_bytes": 1058004992,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 256,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 32,
+              "workgroup_storage_bytes": 0
+            },
+            "qwen_row64": {
+              "result": "measure-qwen_row64-ring32-trial1/qwen_row64/results.json",
+              "result_sha256": "04f40aca835927c38931ab20f6a957383515e162837b69175a3bc6a93f191ddc",
+              "output": "measure-qwen_row64-ring32-trial1/outputs/qwen_row64-output.npy",
+              "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 45383,
+                "p50": 46039,
+                "p90": 46764,
+                "mean": 46241.941,
+                "count": 34
+              },
+              "measured_batches": 34,
+              "measured_dispatches": 2176,
+              "binding_set_bytes": 33062656,
+              "binding_ring_bytes": 1058004992,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 256,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 32,
+              "workgroup_storage_bytes": 0
+            },
+            "llama_native": {
+              "result": "measure-llama_native-ring32-trial1/llama_native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+              "result_sha256": "c2cb3dcdf756f8b0ecd4ef708d7d313275b02deeeaa9e3ea247dadae39249de7",
+              "output": "measure-llama_native-ring32-trial1/outputs/llama_native-output.npy",
+              "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 41269,
+                "p50": 41867,
+                "p90": 42788,
+                "mean": 42089.553,
+                "count": 38
+              },
+              "measured_batches": 38,
+              "measured_dispatches": 2432,
+              "binding_set_bytes": 33111808,
+              "binding_ring_bytes": 1059577856,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 128,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 64,
+              "workgroup_storage_bytes": 160
+            },
+            "llama_row64": {
+              "result": "measure-llama_row64-ring32-trial1/llama_row64_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+              "result_sha256": "a78cb370a2ce9c5be2c47ff004d74c210a4b27e66541427ae80fc59dbf3c5115",
+              "output": "measure-llama_row64-ring32-trial1/outputs/llama_row64-output.npy",
+              "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 42500,
+                "p50": 43236,
+                "p90": 43533,
+                "mean": 43212.757,
+                "count": 37
+              },
+              "measured_batches": 37,
+              "measured_dispatches": 2368,
+              "binding_set_bytes": 33111808,
+              "binding_ring_bytes": 1059577856,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 128,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 64,
+              "workgroup_storage_bytes": 160
+            }
+          },
+          "qwen_row64_minus_native_ns": 5668,
+          "llama_row64_minus_native_ns": 1369,
+          "interaction_ns": -4299,
+          "output_differences": {
+            "qwen_layout": {
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "relative_rms": 0.0
+            },
+            "llama_layout": {
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "relative_rms": 0.0
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "cells": {
+            "qwen_native": {
+              "result": "measure-qwen_native-ring32-trial2/qwen_native/results.json",
+              "result_sha256": "12b42809945aa5a1c0e32215be067910aaa05bde8b9c575a029a51c1341bc419",
+              "output": "measure-qwen_native-ring32-trial2/outputs/qwen_native-output.npy",
+              "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 39323,
+                "p50": 40279,
+                "p90": 41646,
+                "mean": 40427.231,
+                "count": 39
+              },
+              "measured_batches": 39,
+              "measured_dispatches": 2496,
+              "binding_set_bytes": 33062656,
+              "binding_ring_bytes": 1058004992,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 256,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 32,
+              "workgroup_storage_bytes": 0
+            },
+            "qwen_row64": {
+              "result": "measure-qwen_row64-ring32-trial2/qwen_row64/results.json",
+              "result_sha256": "cddcc15fe6acc0fed4d8d412a9f00a729161fd90c760625e0df486c5174b4bff",
+              "output": "measure-qwen_row64-ring32-trial2/outputs/qwen_row64-output.npy",
+              "output_sha256": "5c68cba8030cef05e3a5d3facc9c2b7408acb9bfb2474208db1872f3453b0fe3",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 45648,
+                "p50": 46099,
+                "p90": 46727,
+                "mean": 46335.324,
+                "count": 34
+              },
+              "measured_batches": 34,
+              "measured_dispatches": 2176,
+              "binding_set_bytes": 33062656,
+              "binding_ring_bytes": 1058004992,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 256,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 32,
+              "workgroup_storage_bytes": 0
+            },
+            "llama_native": {
+              "result": "measure-llama_native-ring32-trial2/llama_native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+              "result_sha256": "14a1f53ef372c1ff9ab89ca046ecbc3aaf96a8dacb3ea7152d85a15374c28804",
+              "output": "measure-llama_native-ring32-trial2/outputs/llama_native-output.npy",
+              "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 41488,
+                "p50": 41917,
+                "p90": 43042,
+                "mean": 42268.622,
+                "count": 37
+              },
+              "measured_batches": 37,
+              "measured_dispatches": 2368,
+              "binding_set_bytes": 33111808,
+              "binding_ring_bytes": 1059577856,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 128,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 64,
+              "workgroup_storage_bytes": 160
+            },
+            "llama_row64": {
+              "result": "measure-llama_row64-ring32-trial2/llama_row64_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+              "result_sha256": "6eec9d78c556a844ba7df02ee6ba7a825c54f9218368aec5c6d5d92922dcd89f",
+              "output": "measure-llama_row64-ring32-trial2/outputs/llama_row64-output.npy",
+              "output_sha256": "2423a1a6462224a4825333b7b4dd7ad63c950e61af88cd12d966e7fa52a5c952",
+              "nonzero_output_count": 4096,
+              "timing_ns": {
+                "min": 42645,
+                "p50": 43465,
+                "p90": 44190,
+                "mean": 43433.611,
+                "count": 36
+              },
+              "measured_batches": 36,
+              "measured_dispatches": 2304,
+              "binding_set_bytes": 33111808,
+              "binding_ring_bytes": 1059577856,
+              "workgroup_count": {
+                "x": 512,
+                "y": 1,
+                "z": 1
+              },
+              "workgroup_size": {
+                "x": 128,
+                "y": 1,
+                "z": 1
+              },
+              "subgroup_size": 64,
+              "workgroup_storage_bytes": 160
+            }
+          },
+          "qwen_row64_minus_native_ns": 5820,
+          "llama_row64_minus_native_ns": 1548,
+          "interaction_ns": -4272,
+          "output_differences": {
+            "qwen_layout": {
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "relative_rms": 0.0
+            },
+            "llama_layout": {
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "relative_rms": 0.0
+            }
+          }
+        }
+      ],
+      "median_p50_ns_by_cell": {
+        "qwen_native": 40358,
+        "qwen_row64": 46099,
+        "llama_native": 41889,
+        "llama_row64": 43236
+      },
+      "median_qwen_row64_minus_native_ns": 5820,
+      "median_llama_row64_minus_native_ns": 1369,
+      "median_interaction_ns": -4299
+    }
+  }
+}

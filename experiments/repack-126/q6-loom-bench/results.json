@@ -1,0 +1,930 @@
+{
+  "model": "Llama 3.1 8B Q4_K_M pp512 transition Q6_K weights only",
+  "shape_counts": {
+    "K4096_N1024": 16,
+    "K14336_N4096": 15
+  },
+  "llama_source_commit": "b7b75b89d60b5008c9503a71154e63797209a9b7",
+  "hrx_runtime_commit": "82214dfb029975205d1c3a59164b678e2e21fc41",
+  "gpu": "AMD Radeon RX 7900 XTX gfx1100 GPU-fc2143878bea4591",
+  "rocm_root": "/home/astgeorg/.cache/hrx/rocm/10.1.0a20260822-1100",
+  "tools": {
+    "loom_link_sha256": "aa1ac31f3aa0271ba1af28d826d69bcdc6c854472df53a364c010ad7f0a4d7a7",
+    "loom_benchmark_sha256": "3a7620a40bd7bc701e66847d5037363fe0f56cecf3179bba40b176af9f2a4ab4"
+  },
+  "source_hashes": {
+    "select_dumps.py": "2bf7cc0e07a80533de1bdf90535fac11874a1ac0d55a6caf1819df7bbb0f021a",
+    "run_bench.sh": "add549daa990adbfd8522deff3451e575ddcc0b49b3846f0fd9f24ba4494c856",
+    "run_rotating.sh": "abcd027668c4fb737342ec368aa7efa8b99aed0893d109c046739318a546ed30",
+    "run_extra_trials.sh": "da5bbc9ff8a545a7a91459f338005a4d153c4a931427cb51aed253e279b36f4e",
+    "q6packed.loom": "48a0dc79e5da4a8fcce95d2d4f05bf77981e65e23be45f59f6075a9f59ee4692",
+    "q6native.loom": "d30f7ae57b4990591dd9cf1aed099b5ae71ed7abaf866bec9b87c5f2ac834792",
+    "q6packed.json": "7b882a1ba3c944fe4a23f0d195fc8a53701fd358c2478891b46157563543f668",
+    "q6native.json": "6aaeaf54f780b396e1f3d1d35c69ff238523f074a89a26a0b3bea1dc5f2aa259"
+  },
+  "method": "Loom dispatch_complete, 64 dispatches/batch, 3 warmup batches, min time 100ms, ring1 or ring32, synthetic zero-filled buffers, host-wall queue-completion time normalized per dispatch; preprocessing excluded",
+  "experiments": {
+    "ring1": {
+      "trials": [
+        {
+          "trial": 0,
+          "variants": {
+            "packed": {
+              "small": {
+                "result": "bench-packed/q6packed_tg1_000_llm_attention_v_matmul_set_rows_legacy_f32_f32/results.json",
+                "result_sha256": "cd069e2d0c8cfcb020156012776e74250dac687a486fb4bd663e4d2fa5e4b1b1",
+                "linked_source_sha256": "73651c6e28bee86aa25a3948605e238881bbc63d63e1d096cacf98b6b858c26f",
+                "entry": "llm_attention_v_matmul_set_rows_legacy_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 425,
+                  "min": 3563,
+                  "max": 6740,
+                  "mean": 3681.715,
+                  "p50": 3658,
+                  "p90": 3704
+                },
+                "measured_batch_count": 425,
+                "measured_dispatch_count": 27200,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 5018120,
+                "binding_ring_bytes": 5018120,
+                "ring_count": 1,
+                "command_buffer_ring_count": 1
+              },
+              "large": {
+                "result": "bench-packed/q6packed_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+                "result_sha256": "84df045f280cbdeacdec4c819bf1f324d02c59891bd97b325b7b4e14fafe37fe",
+                "linked_source_sha256": "9f7ac55f7d0d752a3ce8ab239cdd8a27608a16851153e2463ae3cee948dc1923",
+                "entry": "ggml_mul_mat_vector_bias_residual_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 512,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 72,
+                  "min": 19489,
+                  "max": 31845,
+                  "mean": 21716.278,
+                  "p50": 21324,
+                  "p90": 22564
+                },
+                "measured_batch_count": 72,
+                "measured_dispatch_count": 4608,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 48250624,
+                "binding_ring_bytes": 48250624,
+                "ring_count": 1,
+                "command_buffer_ring_count": 1
+              },
+              "weighted_p50_ns": 378388
+            },
+            "native": {
+              "small": {
+                "result": "bench-native/q6native_tg1_000_llm_attention_v_matmul_set_rows_vector_f32_f32/results.json",
+                "result_sha256": "910526b83565da0cfe98f121739444196a139968c60bb3989dba3ddd54241712",
+                "linked_source_sha256": "ac149d7f695f5c77116ef17062fb8ac4b8de3b79e49167744d25ce11893673e4",
+                "entry": "llm_attention_v_matmul_set_rows_vector_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 512,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 64,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 341,
+                  "min": 4219,
+                  "max": 8792,
+                  "mean": 4585.625,
+                  "p50": 4511,
+                  "p90": 4568
+                },
+                "measured_batch_count": 341,
+                "measured_dispatch_count": 21824,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 5029896,
+                "binding_ring_bytes": 5029896,
+                "ring_count": 1,
+                "command_buffer_ring_count": 1
+              },
+              "large": {
+                "result": "bench-native/q6native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+                "result_sha256": "aee8b997e50bf54f7bb0459e4c977eea5c1241cffee9bd3e1f01791968b61b38",
+                "linked_source_sha256": "e7793f970df4545e11534ecd80f93fa9873da4191bf24bcac551d4dbc338f817",
+                "entry": "ggml_mul_mat_vector_bias_residual_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 2048,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 64,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 43,
+                  "min": 33210,
+                  "max": 46496,
+                  "mean": 36734.767,
+                  "p50": 36331,
+                  "p90": 38805
+                },
+                "measured_batch_count": 43,
+                "measured_dispatch_count": 2752,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 48291840,
+                "binding_ring_bytes": 48291840,
+                "ring_count": 1,
+                "command_buffer_ring_count": 1
+              },
+              "weighted_p50_ns": 617141
+            }
+          },
+          "weighted_native_minus_packed_ns": 238753
+        },
+        {
+          "trial": 1,
+          "variants": {
+            "packed": {
+              "small": {
+                "result": "bench-packed-ring1-trial1/q6packed_tg1_000_llm_attention_v_matmul_set_rows_legacy_f32_f32/results.json",
+                "result_sha256": "1937dec944fc4cd1659a065ed781d8a2ed68fd6b14b5d65704ba6c13634efbfd",
+                "linked_source_sha256": "73651c6e28bee86aa25a3948605e238881bbc63d63e1d096cacf98b6b858c26f",
+                "entry": "llm_attention_v_matmul_set_rows_legacy_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 423,
+                  "min": 3573,
+                  "max": 5588,
+                  "mean": 3695.78,
+                  "p50": 3675,
+                  "p90": 3711
+                },
+                "measured_batch_count": 423,
+                "measured_dispatch_count": 27072,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 5018120,
+                "binding_ring_bytes": 5018120,
+                "ring_count": 1,
+                "command_buffer_ring_count": 1
+              },
+              "large": {
+                "result": "bench-packed-ring1-trial1/q6packed_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+                "result_sha256": "5b481fcb6d0b86cd6da82f9b24ef8bb4192ba5cb1b4a30d2d70c9ba1bf3818bd",
+                "linked_source_sha256": "9f7ac55f7d0d752a3ce8ab239cdd8a27608a16851153e2463ae3cee948dc1923",
+                "entry": "ggml_mul_mat_vector_bias_residual_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 512,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 72,
+                  "min": 20551,
+                  "max": 26280,
+                  "mean": 21893.181,
+                  "p50": 21713,
+                  "p90": 22629
+                },
+                "measured_batch_count": 72,
+                "measured_dispatch_count": 4608,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 48250624,
+                "binding_ring_bytes": 48250624,
+                "ring_count": 1,
+                "command_buffer_ring_count": 1
+              },
+              "weighted_p50_ns": 384495
+            },
+            "native": {
+              "small": {
+                "result": "bench-native-ring1-trial1/q6native_tg1_000_llm_attention_v_matmul_set_rows_vector_f32_f32/results.json",
+                "result_sha256": "e343135143f69bb4f6ce866cea5fb92114bd609405ae426ca0e2479d91f83de1",
+                "linked_source_sha256": "ac149d7f695f5c77116ef17062fb8ac4b8de3b79e49167744d25ce11893673e4",
+                "entry": "llm_attention_v_matmul_set_rows_vector_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 512,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 64,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 344,
+                  "min": 4203,
+                  "max": 11384,
+                  "mean": 4546.047,
+                  "p50": 4525,
+                  "p90": 4605
+                },
+                "measured_batch_count": 344,
+                "measured_dispatch_count": 22016,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 5029896,
+                "binding_ring_bytes": 5029896,
+                "ring_count": 1,
+                "command_buffer_ring_count": 1
+              },
+              "large": {
+                "result": "bench-native-ring1-trial1/q6native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+                "result_sha256": "243aeee34919f6b121fb9b1be3625a8d11654c897cca67e8f78fd704f04a31ed",
+                "linked_source_sha256": "e7793f970df4545e11534ecd80f93fa9873da4191bf24bcac551d4dbc338f817",
+                "entry": "ggml_mul_mat_vector_bias_residual_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 2048,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 64,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 50,
+                  "min": 33968,
+                  "max": 43092,
+                  "mean": 37265.32,
+                  "p50": 36677,
+                  "p90": 40052
+                },
+                "measured_batch_count": 50,
+                "measured_dispatch_count": 3200,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 48291840,
+                "binding_ring_bytes": 48291840,
+                "ring_count": 1,
+                "command_buffer_ring_count": 1
+              },
+              "weighted_p50_ns": 622555
+            }
+          },
+          "weighted_native_minus_packed_ns": 238060
+        },
+        {
+          "trial": 2,
+          "variants": {
+            "packed": {
+              "small": {
+                "result": "bench-packed-ring1-trial2/q6packed_tg1_000_llm_attention_v_matmul_set_rows_legacy_f32_f32/results.json",
+                "result_sha256": "864b079e813944e71f0bd0e2e7dd276be0bc81ee6ac8aefc50a7de7737ea198e",
+                "linked_source_sha256": "73651c6e28bee86aa25a3948605e238881bbc63d63e1d096cacf98b6b858c26f",
+                "entry": "llm_attention_v_matmul_set_rows_legacy_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 426,
+                  "min": 3560,
+                  "max": 4521,
+                  "mean": 3669.786,
+                  "p50": 3659,
+                  "p90": 3696
+                },
+                "measured_batch_count": 426,
+                "measured_dispatch_count": 27264,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 5018120,
+                "binding_ring_bytes": 5018120,
+                "ring_count": 1,
+                "command_buffer_ring_count": 1
+              },
+              "large": {
+                "result": "bench-packed-ring1-trial2/q6packed_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+                "result_sha256": "77c47021359c1988466bb645293865d9905acd5cabd59d28205432153c8d1134",
+                "linked_source_sha256": "9f7ac55f7d0d752a3ce8ab239cdd8a27608a16851153e2463ae3cee948dc1923",
+                "entry": "ggml_mul_mat_vector_bias_residual_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 512,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 71,
+                  "min": 20776,
+                  "max": 30791,
+                  "mean": 22157.944,
+                  "p50": 21877,
+                  "p90": 23078
+                },
+                "measured_batch_count": 71,
+                "measured_dispatch_count": 4544,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 48250624,
+                "binding_ring_bytes": 48250624,
+                "ring_count": 1,
+                "command_buffer_ring_count": 1
+              },
+              "weighted_p50_ns": 386699
+            },
+            "native": {
+              "small": {
+                "result": "bench-native-ring1-trial2/q6native_tg1_000_llm_attention_v_matmul_set_rows_vector_f32_f32/results.json",
+                "result_sha256": "150b4e22c01888ed1de559460fe573c64cae11517f4bd65943dcb27248c97571",
+                "linked_source_sha256": "ac149d7f695f5c77116ef17062fb8ac4b8de3b79e49167744d25ce11893673e4",
+                "entry": "llm_attention_v_matmul_set_rows_vector_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 512,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 64,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 347,
+                  "min": 4218,
+                  "max": 5448,
+                  "mean": 4514.424,
+                  "p50": 4525,
+                  "p90": 4593
+                },
+                "measured_batch_count": 347,
+                "measured_dispatch_count": 22208,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 5029896,
+                "binding_ring_bytes": 5029896,
+                "ring_count": 1,
+                "command_buffer_ring_count": 1
+              },
+              "large": {
+                "result": "bench-native-ring1-trial2/q6native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+                "result_sha256": "59e731e89d81ce98192d6198a1c038604fff73ffa30b9e26653ce3e985338697",
+                "linked_source_sha256": "e7793f970df4545e11534ecd80f93fa9873da4191bf24bcac551d4dbc338f817",
+                "entry": "ggml_mul_mat_vector_bias_residual_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 2048,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 64,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 43,
+                  "min": 35078,
+                  "max": 43953,
+                  "mean": 36708.628,
+                  "p50": 36487,
+                  "p90": 37786
+                },
+                "measured_batch_count": 43,
+                "measured_dispatch_count": 2752,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 48291840,
+                "binding_ring_bytes": 48291840,
+                "ring_count": 1,
+                "command_buffer_ring_count": 1
+              },
+              "weighted_p50_ns": 619705
+            }
+          },
+          "weighted_native_minus_packed_ns": 233006
+        }
+      ],
+      "median_weighted_packed_ns": 384495,
+      "median_weighted_native_ns": 619705,
+      "median_weighted_native_minus_packed_ns": 238060
+    },
+    "ring32": {
+      "trials": [
+        {
+          "trial": 0,
+          "variants": {
+            "packed": {
+              "small": {
+                "result": "bench-packed-ring32/q6packed_tg1_000_llm_attention_v_matmul_set_rows_legacy_f32_f32/results.json",
+                "result_sha256": "19cda285706d5500aefaa93cd6c06ea5a54fd8e67e78be38b12d5f0989800bbf",
+                "linked_source_sha256": "73651c6e28bee86aa25a3948605e238881bbc63d63e1d096cacf98b6b858c26f",
+                "entry": "llm_attention_v_matmul_set_rows_legacy_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 227,
+                  "min": 6801,
+                  "max": 9805,
+                  "mean": 6908.352,
+                  "p50": 6879,
+                  "p90": 6918
+                },
+                "measured_batch_count": 227,
+                "measured_dispatch_count": 14528,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 5018120,
+                "binding_ring_bytes": 160579840,
+                "ring_count": 32,
+                "command_buffer_ring_count": 1
+              },
+              "large": {
+                "result": "bench-packed-ring32/q6packed_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+                "result_sha256": "c28c210aa4c814b8978efda9791836946f237bd44678cdfda3adfadd32501fd0",
+                "linked_source_sha256": "9f7ac55f7d0d752a3ce8ab239cdd8a27608a16851153e2463ae3cee948dc1923",
+                "entry": "ggml_mul_mat_vector_bias_residual_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 512,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 27,
+                  "min": 58644,
+                  "max": 59784,
+                  "mean": 59382.074,
+                  "p50": 59434,
+                  "p90": 59564
+                },
+                "measured_batch_count": 27,
+                "measured_dispatch_count": 1728,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 48250624,
+                "binding_ring_bytes": 1544019968,
+                "ring_count": 32,
+                "command_buffer_ring_count": 1
+              },
+              "weighted_p50_ns": 1001574
+            },
+            "native": {
+              "small": {
+                "result": "bench-native-ring32/q6native_tg1_000_llm_attention_v_matmul_set_rows_vector_f32_f32/results.json",
+                "result_sha256": "a6ea220ca24cd9506dc85ac5e306d90e7ba3ce38c73555eeaa7d41f19ae06441",
+                "linked_source_sha256": "ac149d7f695f5c77116ef17062fb8ac4b8de3b79e49167744d25ce11893673e4",
+                "entry": "llm_attention_v_matmul_set_rows_vector_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 512,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 64,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 280,
+                  "min": 5395,
+                  "max": 9596,
+                  "mean": 5597.504,
+                  "p50": 5547,
+                  "p90": 5668
+                },
+                "measured_batch_count": 280,
+                "measured_dispatch_count": 17920,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 5029896,
+                "binding_ring_bytes": 160956672,
+                "ring_count": 32,
+                "command_buffer_ring_count": 1
+              },
+              "large": {
+                "result": "bench-native-ring32/q6native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+                "result_sha256": "18891b79c8384d827d0ac20e25d0a664629fd44d1255a2d0a4960b4fb76a52f3",
+                "linked_source_sha256": "e7793f970df4545e11534ecd80f93fa9873da4191bf24bcac551d4dbc338f817",
+                "entry": "ggml_mul_mat_vector_bias_residual_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 2048,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 64,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 26,
+                  "min": 60674,
+                  "max": 65119,
+                  "mean": 61402.038,
+                  "p50": 61259,
+                  "p90": 61745
+                },
+                "measured_batch_count": 26,
+                "measured_dispatch_count": 1664,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 48291840,
+                "binding_ring_bytes": 1545338880,
+                "ring_count": 32,
+                "command_buffer_ring_count": 1
+              },
+              "weighted_p50_ns": 1007637
+            }
+          },
+          "weighted_native_minus_packed_ns": 6063
+        },
+        {
+          "trial": 1,
+          "variants": {
+            "packed": {
+              "small": {
+                "result": "bench-packed-ring32-trial1/q6packed_tg1_000_llm_attention_v_matmul_set_rows_legacy_f32_f32/results.json",
+                "result_sha256": "55bfc0b79b6d59d7fa6fea405c4f061608d1350abe060dd3fec8da2d33ff5fb7",
+                "linked_source_sha256": "73651c6e28bee86aa25a3948605e238881bbc63d63e1d096cacf98b6b858c26f",
+                "entry": "llm_attention_v_matmul_set_rows_legacy_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 237,
+                  "min": 6546,
+                  "max": 10394,
+                  "mean": 6613.186,
+                  "p50": 6583,
+                  "p90": 6615
+                },
+                "measured_batch_count": 237,
+                "measured_dispatch_count": 15168,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 5018120,
+                "binding_ring_bytes": 160579840,
+                "ring_count": 32,
+                "command_buffer_ring_count": 1
+              },
+              "large": {
+                "result": "bench-packed-ring32-trial1/q6packed_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+                "result_sha256": "5d91214176573971c5e9ad50c1450d0529ee2a8ab44407a06daa9db61a96118c",
+                "linked_source_sha256": "9f7ac55f7d0d752a3ce8ab239cdd8a27608a16851153e2463ae3cee948dc1923",
+                "entry": "ggml_mul_mat_vector_bias_residual_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 512,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 27,
+                  "min": 59526,
+                  "max": 63757,
+                  "mean": 59985.37,
+                  "p50": 59667,
+                  "p90": 59866
+                },
+                "measured_batch_count": 27,
+                "measured_dispatch_count": 1728,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 48250624,
+                "binding_ring_bytes": 1544019968,
+                "ring_count": 32,
+                "command_buffer_ring_count": 1
+              },
+              "weighted_p50_ns": 1000333
+            },
+            "native": {
+              "small": {
+                "result": "bench-native-ring32-trial1/q6native_tg1_000_llm_attention_v_matmul_set_rows_vector_f32_f32/results.json",
+                "result_sha256": "757070b06e1aea450e75928c84cfabfacdb2a13381d53f8b07861c514336cd54",
+                "linked_source_sha256": "ac149d7f695f5c77116ef17062fb8ac4b8de3b79e49167744d25ce11893673e4",
+                "entry": "llm_attention_v_matmul_set_rows_vector_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 512,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 64,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 276,
+                  "min": 5474,
+                  "max": 9367,
+                  "mean": 5662.511,
+                  "p50": 5627,
+                  "p90": 5702
+                },
+                "measured_batch_count": 276,
+                "measured_dispatch_count": 17664,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 5029896,
+                "binding_ring_bytes": 160956672,
+                "ring_count": 32,
+                "command_buffer_ring_count": 1
+              },
+              "large": {
+                "result": "bench-native-ring32-trial1/q6native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+                "result_sha256": "ebdfa41116c47c50b105f7b494624657e37754e9fecf97e241fedfb49725a168",
+                "linked_source_sha256": "e7793f970df4545e11534ecd80f93fa9873da4191bf24bcac551d4dbc338f817",
+                "entry": "ggml_mul_mat_vector_bias_residual_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 2048,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 64,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 26,
+                  "min": 61418,
+                  "max": 62759,
+                  "mean": 61675.731,
+                  "p50": 61563,
+                  "p90": 62052
+                },
+                "measured_batch_count": 26,
+                "measured_dispatch_count": 1664,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 48291840,
+                "binding_ring_bytes": 1545338880,
+                "ring_count": 32,
+                "command_buffer_ring_count": 1
+              },
+              "weighted_p50_ns": 1013477
+            }
+          },
+          "weighted_native_minus_packed_ns": 13144
+        },
+        {
+          "trial": 2,
+          "variants": {
+            "packed": {
+              "small": {
+                "result": "bench-packed-ring32-trial2/q6packed_tg1_000_llm_attention_v_matmul_set_rows_legacy_f32_f32/results.json",
+                "result_sha256": "d602d16935cd39423d45086f403bfbc55cfa2d28266e4a68ea665b213818fbc0",
+                "linked_source_sha256": "73651c6e28bee86aa25a3948605e238881bbc63d63e1d096cacf98b6b858c26f",
+                "entry": "llm_attention_v_matmul_set_rows_legacy_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 229,
+                  "min": 6728,
+                  "max": 11807,
+                  "mean": 6823.341,
+                  "p50": 6774,
+                  "p90": 6813
+                },
+                "measured_batch_count": 229,
+                "measured_dispatch_count": 14656,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 5018120,
+                "binding_ring_bytes": 160579840,
+                "ring_count": 32,
+                "command_buffer_ring_count": 1
+              },
+              "large": {
+                "result": "bench-packed-ring32-trial2/q6packed_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+                "result_sha256": "bbb3788360d72398d67beb3e88d8e9f80307b1036295813177812cfb5ad3d467",
+                "linked_source_sha256": "9f7ac55f7d0d752a3ce8ab239cdd8a27608a16851153e2463ae3cee948dc1923",
+                "entry": "ggml_mul_mat_vector_bias_residual_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 512,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 128,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 27,
+                  "min": 58488,
+                  "max": 59985,
+                  "mean": 59266.481,
+                  "p50": 59308,
+                  "p90": 59429
+                },
+                "measured_batch_count": 27,
+                "measured_dispatch_count": 1728,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 48250624,
+                "binding_ring_bytes": 1544019968,
+                "ring_count": 32,
+                "command_buffer_ring_count": 1
+              },
+              "weighted_p50_ns": 998004
+            },
+            "native": {
+              "small": {
+                "result": "bench-native-ring32-trial2/q6native_tg1_000_llm_attention_v_matmul_set_rows_vector_f32_f32/results.json",
+                "result_sha256": "5c813ad0d2256ca5f1bfbc84e6df4eeed9280b0321b9b219419b265ec9461889",
+                "linked_source_sha256": "ac149d7f695f5c77116ef17062fb8ac4b8de3b79e49167744d25ce11893673e4",
+                "entry": "llm_attention_v_matmul_set_rows_vector_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 512,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 64,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 277,
+                  "min": 5434,
+                  "max": 10850,
+                  "mean": 5643.736,
+                  "p50": 5586,
+                  "p90": 5685
+                },
+                "measured_batch_count": 277,
+                "measured_dispatch_count": 17728,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 5029896,
+                "binding_ring_bytes": 160956672,
+                "ring_count": 32,
+                "command_buffer_ring_count": 1
+              },
+              "large": {
+                "result": "bench-native-ring32-trial2/q6native_tg1_001_ggml_mul_mat_vector_bias_residual_f32_f32/results.json",
+                "result_sha256": "9670ce7dc4111f0379b63564bcb96db7b49045e6f66cf242407d76ac1cb69aa9",
+                "linked_source_sha256": "e7793f970df4545e11534ecd80f93fa9873da4191bf24bcac551d4dbc338f817",
+                "entry": "ggml_mul_mat_vector_bias_residual_f32_f32",
+                "device_target": "gfx1100",
+                "workgroup_count": {
+                  "x": 2048,
+                  "y": 1,
+                  "z": 1
+                },
+                "workgroup_size": {
+                  "x": 64,
+                  "y": 1,
+                  "z": 1
+                },
+                "timing_ns": {
+                  "count": 26,
+                  "min": 60598,
+                  "max": 62781,
+                  "mean": 61467.731,
+                  "p50": 61242,
+                  "p90": 61989
+                },
+                "measured_batch_count": 26,
+                "measured_dispatch_count": 1664,
+                "batch_size": 64,
+                "score_time_domain": "host_wall",
+                "score_meaning": "host_queue_completion_throughput_normalized_batch_time",
+                "binding_set_bytes": 48291840,
+                "binding_ring_bytes": 1545338880,
+                "ring_count": 32,
+                "command_buffer_ring_count": 1
+              },
+              "weighted_p50_ns": 1008006
+            }
+          },
+          "weighted_native_minus_packed_ns": 10002
+        }
+      ],
+      "median_weighted_packed_ns": 1000333,
+      "median_weighted_native_ns": 1008006,
+      "median_weighted_native_minus_packed_ns": 10002
+    }
+  }
+}

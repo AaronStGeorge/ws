@@ -1,0 +1,1653 @@
+{
+  "gpu_uuid": "GPU-fc2143878bea4591",
+  "rocm_root": "/home/astgeorg/.cache/hrx/rocm/10.1.0a20260822-1100",
+  "hip_version": "7.16.26332-0000000",
+  "compiler": "AMD clang version 23.0.0git, llvm-project 0bace1908348b840e6aa1b4b6e12151dae208158",
+  "build": "hipcc -O3 --offload-arch=gfx1100 -std=c++17 repack.hip.cpp -o repack",
+  "llama_commit": "be335351871563a09520b0db4a63c21db2040807",
+  "hrx_commit": "0a5aedd24efebb4ca307cf600e53d2b8eba90e55",
+  "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+  "benchmark_source_file": "repack.benchmarked.hip.cpp",
+  "benchmark_binary_file": "repack.benchmarked",
+  "source_sha256": "b6bba80b9748940ed39a523e3b32dc3bef16e70150a956005bd188386d8e3149",
+  "binary_sha256": "8af655004c7414835fae6391b026057f43f499321d8f1eb3848d5f2c3160cadc",
+  "manifest_sha256": {
+    "pp66": "2f545f7b4dd48e600ff0612d04bde385f728cb78bde76cc1fc9c70f0be3f7d74",
+    "pp512": "d9eb037489b04ae9ad6e5a8bd3d09e5ddc68ea333169fc72a65bf0bebe512b6d"
+  },
+  "correctness": {
+    "synthetic_cases": 22,
+    "real_tensors": 221,
+    "real_log_sha256": "14597d4900d3bbd7b69d3ea3c036d10c3bb9319af597a4591037c7be023dbedd"
+  },
+  "final_validation": {
+    "source_file": "repack.hip.cpp",
+    "binary_file": "repack",
+    "source_sha256": "7fe23b05f627dd98b7866360880f3c183374812a4345b2f236b8100b35d1f580",
+    "binary_sha256": "70e5758aef3d3046ef577267ca637b2476700d2d1e6ba1c222e8a875a932cfb0",
+    "synthetic_cases": 24,
+    "real_tensors": 221,
+    "confirmation_logs": {
+      "pp66-forward-16-graph-final.log": "d9abddb0a307881aeb2bddc70d3559ff3a744bdff5f5770e8b7164381952f494",
+      "pp512-forward-16-graph-final.log": "4e038b345413cf38d809d1097d68e842033e67c7c15c8e241cff9f95349a2bcd"
+    }
+  },
+  "runs": [
+    {
+      "log": "pp512-forward-1-graph-n10.log",
+      "log_sha256": "f204eddff6c1774525378210291ab9a6ddabe99e136a555e59a6fa810a3bf1dc",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 777584640,
+      "tensor_count": 31,
+      "median_wall_ms": 11.6189105,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 11.732498,
+          "wall_ms": 11.749803,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 1,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 11.655617,
+          "wall_ms": 11.669682,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 2,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 11.560207,
+          "wall_ms": 11.574087,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 3,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 11.568448,
+          "wall_ms": 11.58211,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 4,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 11.585927,
+          "wall_ms": 11.600107,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 5,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 11.571967,
+          "wall_ms": 11.585966,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 6,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 11.590368,
+          "wall_ms": 11.605165,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 7,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 11.772371,
+          "wall_ms": 11.785926,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 8,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 11.71953,
+          "wall_ms": 11.733358,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 9,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 11.618729,
+          "wall_ms": 11.632656,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        }
+      ]
+    },
+    {
+      "log": "pp512-forward-1-stream-n10.log",
+      "log_sha256": "05cae7316d0de3ed1ea0908037eb827ef651333ec2d67ca9b62d1250155c264c",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 777584640,
+      "tensor_count": 31,
+      "median_wall_ms": 12.744644000000001,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 12.741235,
+          "wall_ms": 12.760122,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 1,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 12.630513,
+          "wall_ms": 12.64544,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 2,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 12.591627,
+          "wall_ms": 12.606451,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 3,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 12.792672,
+          "wall_ms": 12.807433,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 4,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 12.756271,
+          "wall_ms": 12.771029,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 5,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 12.67171,
+          "wall_ms": 12.69182,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 6,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 12.886977,
+          "wall_ms": 12.910928,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 7,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 12.693155,
+          "wall_ms": 12.709396,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 8,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 12.757236,
+          "wall_ms": 12.774163,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 9,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 12.713275,
+          "wall_ms": 12.729166,
+          "dispatches": 2048,
+          "workspace_bytes": 1048576
+        }
+      ]
+    },
+    {
+      "log": "pp512-forward-16-graph-n10.log",
+      "log_sha256": "70f0f0436ab9839f1df3b4f1644cf3929df9ea1d751765fc047831ad637cd5fb",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 777584640,
+      "tensor_count": 31,
+      "median_wall_ms": 8.0148445,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 8.249154,
+          "wall_ms": 8.268346,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 1,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 8.01667,
+          "wall_ms": 8.034764,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 2,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 7.863546,
+          "wall_ms": 7.879611,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 3,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 7.410098,
+          "wall_ms": 7.425779,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 4,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 7.981905,
+          "wall_ms": 7.998209,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 5,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 8.334192,
+          "wall_ms": 8.348737,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 6,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 8.271431,
+          "wall_ms": 8.286433,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 7,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 8.009066,
+          "wall_ms": 8.023718,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 8,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 7.991505,
+          "wall_ms": 8.005971,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 9,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 7.763422,
+          "wall_ms": 7.777618,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        }
+      ]
+    },
+    {
+      "log": "pp512-forward-16-stream-n10.log",
+      "log_sha256": "36a871c1ca9a195de824e99595a790209d56382640983a4918a870d93c2b932d",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 777584640,
+      "tensor_count": 31,
+      "median_wall_ms": 8.0129415,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 7.96391,
+          "wall_ms": 7.987343,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 1,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 8.011351,
+          "wall_ms": 8.028485,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 2,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 7.982431,
+          "wall_ms": 7.997398,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 3,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 7.968543,
+          "wall_ms": 7.984108,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 4,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 7.865741,
+          "wall_ms": 7.880443,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 5,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 7.491735,
+          "wall_ms": 7.50642,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 6,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 8.138947,
+          "wall_ms": 8.153574,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 7,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 8.269549,
+          "wall_ms": 8.28452,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 8,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 8.698196,
+          "wall_ms": 8.712153,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 9,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 8.177587,
+          "wall_ms": 8.192051,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        }
+      ]
+    },
+    {
+      "log": "pp512-forward-4-graph-n10.log",
+      "log_sha256": "db02d9a80c0bc42c8d51719fa6f5bea928eaf1d9805a0261524278df9b9b88a8",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 777584640,
+      "tensor_count": 31,
+      "median_wall_ms": 9.9062545,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 9.932384,
+          "wall_ms": 9.950356,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 1,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 10.139388,
+          "wall_ms": 10.153131,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 2,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 9.846663,
+          "wall_ms": 9.862153,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 3,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 9.953704,
+          "wall_ms": 9.968614,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 4,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 9.734261,
+          "wall_ms": 9.749664,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 5,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 10.093468,
+          "wall_ms": 10.108133,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 6,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 9.7087,
+          "wall_ms": 9.724546,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 7,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 9.783742,
+          "wall_ms": 9.798287,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 8,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 9.801697,
+          "wall_ms": 9.815643,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 9,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 10.157464,
+          "wall_ms": 10.171578,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        }
+      ]
+    },
+    {
+      "log": "pp512-forward-4-stream-n10.log",
+      "log_sha256": "42ca03b5714b8f098eabb4b84520864cc11036535a48f297346a548898427512",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 777584640,
+      "tensor_count": 31,
+      "median_wall_ms": 10.121693,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 10.111508,
+          "wall_ms": 10.143616,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 1,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 9.898024,
+          "wall_ms": 9.914892,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 2,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 10.074781,
+          "wall_ms": 10.09977,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 3,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 10.132463,
+          "wall_ms": 10.147733,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 4,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 10.413868,
+          "wall_ms": 10.428635,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 5,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 10.249945,
+          "wall_ms": 10.263958,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 6,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 10.019541,
+          "wall_ms": 10.033441,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 7,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 10.182384,
+          "wall_ms": 10.196236,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 8,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 10.04398,
+          "wall_ms": 10.058558,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 9,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 10.05738,
+          "wall_ms": 10.071889,
+          "dispatches": 422,
+          "workspace_bytes": 4194304
+        }
+      ]
+    },
+    {
+      "log": "pp512-mode2-16-graph-n10.log",
+      "log_sha256": "13a253a39be0819f5c12043b85057487cf6fad3e8b4183348a564be31ed82d8d",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 777584640,
+      "tensor_count": 31,
+      "median_wall_ms": 19.653484499999998,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 19.156664,
+          "wall_ms": 19.17572,
+          "dispatches": 244,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 1,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 19.070904,
+          "wall_ms": 19.085124,
+          "dispatches": 244,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 2,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 19.345827,
+          "wall_ms": 19.360299,
+          "dispatches": 244,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 3,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 20.185444,
+          "wall_ms": 20.19938,
+          "dispatches": 244,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 4,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 19.567432,
+          "wall_ms": 19.581641,
+          "dispatches": 244,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 5,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 19.614233,
+          "wall_ms": 19.627841,
+          "dispatches": 244,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 6,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 19.664755,
+          "wall_ms": 19.679128,
+          "dispatches": 244,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 7,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 20.044041,
+          "wall_ms": 20.057748,
+          "dispatches": 244,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 8,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 20.673012,
+          "wall_ms": 20.687125,
+          "dispatches": 244,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 9,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 20.603333,
+          "wall_ms": 20.61746,
+          "dispatches": 244,
+          "workspace_bytes": 16777216
+        }
+      ]
+    },
+    {
+      "log": "pp512-mode3-16-graph-n10.log",
+      "log_sha256": "08b99292e9f07b52738b4b39ead969f65aaba61964475308d928238a157da9db",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 777584640,
+      "tensor_count": 31,
+      "median_wall_ms": 11.340857,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 11.446492,
+          "wall_ms": 11.464954,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 1,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 11.289089,
+          "wall_ms": 11.304743,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 2,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 11.277329,
+          "wall_ms": 11.292485,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 3,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 11.314531,
+          "wall_ms": 11.32972,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 4,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 11.359291,
+          "wall_ms": 11.373826,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 5,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 11.30781,
+          "wall_ms": 11.324402,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 6,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 11.289924,
+          "wall_ms": 11.305484,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 7,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 11.542849,
+          "wall_ms": 11.558144,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 8,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 11.424647,
+          "wall_ms": 11.439014,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 9,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 11.336685,
+          "wall_ms": 11.351994,
+          "dispatches": 122,
+          "workspace_bytes": 16777216
+        }
+      ]
+    },
+    {
+      "log": "pp66-forward-1-graph-n10.log",
+      "log_sha256": "d8562b07782734df5b8c6e6e5dc51d3effb54bcea3170320a8781a9dad76189e",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 4071161856,
+      "tensor_count": 221,
+      "median_wall_ms": 35.786950000000004,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 35.77404,
+          "wall_ms": 35.791672,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 1,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 35.796196,
+          "wall_ms": 35.811572,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 2,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 35.809078,
+          "wall_ms": 35.824341,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 3,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 35.799797,
+          "wall_ms": 35.814286,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 4,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 35.803997,
+          "wall_ms": 35.819775,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 5,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 35.767521,
+          "wall_ms": 35.782228,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 6,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 35.674957,
+          "wall_ms": 35.689168,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 7,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 35.565434,
+          "wall_ms": 35.581065,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 8,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 35.743557,
+          "wall_ms": 35.758722,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 9,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 35.752396,
+          "wall_ms": 35.769248,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        }
+      ]
+    },
+    {
+      "log": "pp66-forward-1-stream-n10.log",
+      "log_sha256": "553819dd6d74f0a5764edc5b11750087a433355f14781d48f85a748e10b9c6b5",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 4071161856,
+      "tensor_count": 221,
+      "median_wall_ms": 40.167293,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 40.149525,
+          "wall_ms": 40.170388,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 1,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 40.166271,
+          "wall_ms": 40.180714,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 2,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 40.173794,
+          "wall_ms": 40.187845,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 3,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 40.197399,
+          "wall_ms": 40.21138,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 4,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 40.169804,
+          "wall_ms": 40.185671,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 5,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 40.148319,
+          "wall_ms": 40.164198,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 6,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 40.070473,
+          "wall_ms": 40.08523,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 7,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 40.102554,
+          "wall_ms": 40.116666,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 8,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 40.113953,
+          "wall_ms": 40.127784,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        },
+        {
+          "index": 9,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 40.064636,
+          "wall_ms": 40.078309,
+          "dispatches": 8608,
+          "workspace_bytes": 1048576
+        }
+      ]
+    },
+    {
+      "log": "pp66-forward-16-graph-n10.log",
+      "log_sha256": "a30715142273c6252846fe463f734acb089d87d5a20059a93fadb4595c0fd9eb",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 4071161856,
+      "tensor_count": 221,
+      "median_wall_ms": 18.463269,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 18.342209,
+          "wall_ms": 18.360085,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 1,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 18.424528,
+          "wall_ms": 18.440054,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 2,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 18.356968,
+          "wall_ms": 18.372352,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 3,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 18.39629,
+          "wall_ms": 18.412223,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 4,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 18.248928,
+          "wall_ms": 18.264611,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 5,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 18.47257,
+          "wall_ms": 18.486484,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 6,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 18.750496,
+          "wall_ms": 18.764613,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 7,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 19.014019,
+          "wall_ms": 19.027689,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 8,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 19.040503,
+          "wall_ms": 19.054859,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 9,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 18.922739,
+          "wall_ms": 18.936762,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        }
+      ]
+    },
+    {
+      "log": "pp66-forward-16-stream-n10.log",
+      "log_sha256": "bb20d23b5de4c24c8cce0b7ac5928274c7e8534aa83325ce656ed54e332e82f3",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 4071161856,
+      "tensor_count": 221,
+      "median_wall_ms": 18.820437,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 18.738495,
+          "wall_ms": 18.760376,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 1,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 18.637932,
+          "wall_ms": 18.653085,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 2,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 18.789936,
+          "wall_ms": 18.804964,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 3,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 18.658972,
+          "wall_ms": 18.673696,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 4,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 18.723896,
+          "wall_ms": 18.739325,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 5,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 18.821896,
+          "wall_ms": 18.83591,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 6,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 19.141939,
+          "wall_ms": 19.156442,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 7,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 19.248625,
+          "wall_ms": 19.262531,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 8,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 19.244268,
+          "wall_ms": 19.258576,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 9,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 19.256147,
+          "wall_ms": 19.270684,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        }
+      ]
+    },
+    {
+      "log": "pp66-forward-4-graph-n10.log",
+      "log_sha256": "a5f62c1b3b00804892399508b901d37330042192aae96071b9fdd69e4c46e58e",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 4071161856,
+      "tensor_count": 221,
+      "median_wall_ms": 23.706841,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 23.35886,
+          "wall_ms": 23.377611,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 1,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 23.28734,
+          "wall_ms": 23.303078,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 2,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 23.413982,
+          "wall_ms": 23.431021,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 3,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 23.24234,
+          "wall_ms": 23.258301,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 4,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 23.51438,
+          "wall_ms": 23.528879,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 5,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 23.898148,
+          "wall_ms": 23.913487,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 6,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 23.889189,
+          "wall_ms": 23.904223,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 7,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 23.923828,
+          "wall_ms": 23.938605,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 8,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 23.866068,
+          "wall_ms": 23.884803,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 9,
+          "execution": "graph",
+          "direction": "forward",
+          "device_ms": 23.891872,
+          "wall_ms": 23.909842,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        }
+      ]
+    },
+    {
+      "log": "pp66-forward-4-stream-n10.log",
+      "log_sha256": "102d7c70cd49acce5ee8e204dbb3eadc9219930cb8dac18c01235d3e74037236",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 4071161856,
+      "tensor_count": 221,
+      "median_wall_ms": 24.7700955,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 24.345432,
+          "wall_ms": 24.363444,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 1,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 24.303791,
+          "wall_ms": 24.319597,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 2,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 24.345997,
+          "wall_ms": 24.360689,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 3,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 24.401316,
+          "wall_ms": 24.419097,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 4,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 24.756523,
+          "wall_ms": 24.771508,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 5,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 24.753124,
+          "wall_ms": 24.768683,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 6,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 24.953283,
+          "wall_ms": 24.969685,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 7,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 25.038208,
+          "wall_ms": 25.056125,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 8,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 24.886524,
+          "wall_ms": 24.904568,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        },
+        {
+          "index": 9,
+          "execution": "stream",
+          "direction": "forward",
+          "device_ms": 24.871683,
+          "wall_ms": 24.886951,
+          "dispatches": 2150,
+          "workspace_bytes": 4194304
+        }
+      ]
+    },
+    {
+      "log": "pp66-mode2-16-graph-n10.log",
+      "log_sha256": "88ff0790ee9ebaaa0482d4c1bd892b2c05c266d2886ec94300068ba5ba4a1748",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 4071161856,
+      "tensor_count": 221,
+      "median_wall_ms": 42.5198365,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 41.099743,
+          "wall_ms": 41.118073,
+          "dispatches": 1316,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 1,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 41.269775,
+          "wall_ms": 41.285705,
+          "dispatches": 1316,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 2,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 42.274315,
+          "wall_ms": 42.289035,
+          "dispatches": 1316,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 3,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 42.518162,
+          "wall_ms": 42.532301,
+          "dispatches": 1316,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 4,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 42.485519,
+          "wall_ms": 42.499801,
+          "dispatches": 1316,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 5,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 42.493481,
+          "wall_ms": 42.507372,
+          "dispatches": 1316,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 6,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 42.707485,
+          "wall_ms": 42.721915,
+          "dispatches": 1316,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 7,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 42.682205,
+          "wall_ms": 42.696357,
+          "dispatches": 1316,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 8,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 42.784691,
+          "wall_ms": 42.799031,
+          "dispatches": 1316,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 9,
+          "execution": "graph",
+          "direction": "roundtrip",
+          "device_ms": 42.734653,
+          "wall_ms": 42.749858,
+          "dispatches": 1316,
+          "workspace_bytes": 16777216
+        }
+      ]
+    },
+    {
+      "log": "pp66-mode3-16-graph-n10.log",
+      "log_sha256": "44dc0690b1cf9671fba8a893b591d5f57f964b366d0c00b11e0df8a09b0d945e",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "resident_bytes": 4071161856,
+      "tensor_count": 221,
+      "median_wall_ms": 23.139502999999998,
+      "samples": [
+        {
+          "index": 0,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 22.499439,
+          "wall_ms": 22.518269,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 1,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 22.439362,
+          "wall_ms": 22.455975,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 2,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 22.433243,
+          "wall_ms": 22.448213,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 3,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 22.558641,
+          "wall_ms": 22.575725,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 4,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 22.946011,
+          "wall_ms": 22.960984,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 5,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 23.340055,
+          "wall_ms": 23.354115,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 6,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 23.371857,
+          "wall_ms": 23.39029,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 7,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 23.302937,
+          "wall_ms": 23.318022,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 8,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 23.326656,
+          "wall_ms": 23.341707,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        },
+        {
+          "index": 9,
+          "execution": "graph",
+          "direction": "inverse",
+          "device_ms": 23.399137,
+          "wall_ms": 23.414126,
+          "dispatches": 658,
+          "workspace_bytes": 16777216
+        }
+      ]
+    }
+  ]
+}

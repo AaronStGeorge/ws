@@ -1,0 +1,11 @@
+gpu,AMD Radeon RX 7900 XTX,gfx1100,bytes,777584640,tensors,31,workspace,16777216
+sample,0,execution,graph,direction,inverse,device_ms,11.446492,wall_ms,11.464954,dispatches,122,workspace_bytes,16777216
+sample,1,execution,graph,direction,inverse,device_ms,11.289089,wall_ms,11.304743,dispatches,122,workspace_bytes,16777216
+sample,2,execution,graph,direction,inverse,device_ms,11.277329,wall_ms,11.292485,dispatches,122,workspace_bytes,16777216
+sample,3,execution,graph,direction,inverse,device_ms,11.314531,wall_ms,11.329720,dispatches,122,workspace_bytes,16777216
+sample,4,execution,graph,direction,inverse,device_ms,11.359291,wall_ms,11.373826,dispatches,122,workspace_bytes,16777216
+sample,5,execution,graph,direction,inverse,device_ms,11.307810,wall_ms,11.324402,dispatches,122,workspace_bytes,16777216
+sample,6,execution,graph,direction,inverse,device_ms,11.289924,wall_ms,11.305484,dispatches,122,workspace_bytes,16777216
+sample,7,execution,graph,direction,inverse,device_ms,11.542849,wall_ms,11.558144,dispatches,122,workspace_bytes,16777216
+sample,8,execution,graph,direction,inverse,device_ms,11.424647,wall_ms,11.439014,dispatches,122,workspace_bytes,16777216
+sample,9,execution,graph,direction,inverse,device_ms,11.336685,wall_ms,11.351994,dispatches,122,workspace_bytes,16777216

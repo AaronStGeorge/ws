@@ -1,0 +1,4 @@
+gpu,AMD Radeon RX 7900 XTX,gfx1100,bytes,4071161856,tensors,221,workspace,16777216
+sample,0,execution,graph,direction,forward,device_ms,18.370337,wall_ms,18.388466,dispatches,658,workspace_bytes,16777216
+sample,1,execution,graph,direction,forward,device_ms,18.396576,wall_ms,18.410691,dispatches,658,workspace_bytes,16777216
+sample,2,execution,graph,direction,forward,device_ms,18.587500,wall_ms,18.602679,dispatches,658,workspace_bytes,16777216
