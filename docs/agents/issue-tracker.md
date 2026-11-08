@@ -46,7 +46,13 @@ request. Do not ask again for each routine step within its scope.
 ## Ticket conventions
 
 Use descriptive titles without bracketed tags. Do not add labels unless
-requested. Organize bodies into Problem, Approach, and Result sections.
+requested.
+
+When creating a ticket, include only a Problem section describing what
+we are trying to accomplish and why.
+
+Approach and Result sections can be populated when the ticket is
+completed, recording how the problem was solved and what was delivered.
 
 Use native parent/sub-issue relationships when a hierarchy is requested.
 Set the requested project status and verify that new tickets appear in
