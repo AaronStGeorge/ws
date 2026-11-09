@@ -1,8 +1,26 @@
 {
-  // Workspace thread worktrees are full checkouts; .gitignore alone is not reliable for
-  // search because each worktree is its own git repository.
+  // Workspace thread worktrees and archives are full checkouts (hundreds of nested
+  // git repos). Keep VS Code's search, file watcher, and git extension out of them;
+  // otherwise the git extension opens every repo, inotify runs out, and the client
+  // window dies under the load.
   "search.exclude": {
     "**/.workspace-threads": true,
+    "**/.workspace-thread-archives": true,
     "**/.beads": true
-  }
+  },
+  "files.watcherExclude": {
+    "**/.workspace-threads/**": true,
+    "**/.workspace-thread-archives/**": true,
+    "**/.beads/**": true,
+    "**/.claude/worktrees/**": true
+  },
+  "git.repositoryScanIgnoredFolders": [
+    "node_modules",
+    ".workspace-threads",
+    ".workspace-thread-archives",
+    ".beads",
+    ".claude"
+  ],
+  "git.autoRepositoryDetection": "openEditors",
+  "git.ignoreLimitWarning": true
 }
