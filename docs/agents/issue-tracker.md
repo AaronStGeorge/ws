@@ -63,12 +63,14 @@ the actual project view; issue-side membership alone is insufficient.
 
 ## Thread names
 
-Name ticket-grounded threads with the GitHub issue number in square brackets,
-followed by the ticket title: `[126] Ticket title`. Append ` - <focus>` when
-a thread addresses a particular part or question:
+When an orchestrator creates a workspace thread, prefix its name with `[W]`,
+then use the same convention as the orchestrator thread. For ticket-grounded
+work, put the GitHub issue number in square brackets, followed by the ticket
+title: `[W] [126] Ticket title`. Append ` - <focus>` when a thread addresses a
+particular part or question:
 
 ```text
-[126] Evaluate inserting GPU repack kernels when layout demand changes - storage reuse
+[W] [126] Evaluate inserting GPU repack kernels when layout demand changes - storage reuse
 ```
 
 Include the ticket URL and relevant bead IDs in the thread's context.
