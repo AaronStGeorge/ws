@@ -15,17 +15,18 @@ Run at the receiving workspace root, preserving any local source edits first:
 
 ```bash
 git -C sources/llama.cpp fetch git@github.com:AMD-Ecosystem/llama.cpp.git refs/heads/users/astgeorg/157-split-kv-256k
-git -C sources/llama.cpp switch --detach 07cba95a5f376106b49cf4b634d08ba1bcc496ee
+git -C sources/llama.cpp switch --detach 2e340b8f1599a5c99e79f269236075aac7d6671c
 git -C sources/hrx-system fetch git@github.com:ROCm/hrx-system.git 82214dfb029975205d1c3a59164b678e2e21fc41
 git -C sources/hrx-system switch --detach 82214dfb029975205d1c3a59164b678e2e21fc41
 ```
 
-The llama.cpp branch also contains the newer integrated unrolling commit
-`2e340b8f1599a5c99e79f269236075aac7d6671c`. The archived harness intentionally
-uses its parent `07cba95a5f376106b49cf4b634d08ba1bcc496ee`: reducer_variants.py
-adds unroll8 itself. Using the newer commit without adapting the specializer
-would apply unrolling twice. F32 accumulation is unchanged in both revisions.
+The required llama.cpp commit already contains eight-way interleaved unrolling.
+This v2 harness runs the committed kernel arithmetic and loop policies. It only
+binds partition count/length and distinct symbols for the comparison arms.
+The experimental reducer_variants.py and unrolling patch are not included.
+All 28 contexts are measured locally; summaries do not import old short points
+or require plain/unrolled predecessor output comparisons.
 
-The archive's coordinator-transfer wording is superseded by this published
-bundle and the retrieval instructions in the bead. Original absolute paths
-inside reference results are historical provenance, not paths to reuse.
+This v2 bundle supersedes the initially published archive and its old source
+pin. Existing per-machine runtime, target and plotting adaptations remain
+listed in REPRODUCE-gfx1151.txt. Historical gfx1100 results are reference only.
