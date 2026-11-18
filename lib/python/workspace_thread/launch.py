@@ -27,17 +27,6 @@ from . import codex, worktree
 from .codex import Client, TurnResult
 from .workspace import main_checkout, slugify
 
-# The settings an Imp's thread runs under: no approvals, no sandbox, as the
-# imps ran under `codex exec --dangerously-bypass-approvals-and-sandbox`. No
-# one will answer an approval prompt in a Run, so a thread that paused for
-# one would hang, and the imp design record's constraints ask for no
-# hardening. The executable and the MCP tool retain the user's approval and
-# sandbox defaults. Model and service tier defaults are set by Client.start_thread.
-UNATTENDED_SETTINGS: dict[str, Any] = {
-    "approvalPolicy": "never",
-    "sandbox": "danger-full-access",
-}
-
 
 @dataclass(frozen=True)
 class WorkspaceThread:
@@ -104,7 +93,13 @@ def attach(thread: WorkspaceThread, prompt: str | None = None) -> None:
     would.
     """
     os.chdir(thread.worktree)
-    argv = ["codex", "resume", thread.thread_id]
+    argv = [
+        "codex", "resume",
+        "--sandbox", codex.WORKER_SANDBOX,
+        "--ask-for-approval", codex.WORKER_APPROVAL_POLICY,
+        "--config", f"approvals_reviewer={codex.WORKER_APPROVALS_REVIEWER}",
+        thread.thread_id,
+    ]
     if prompt is not None:
         argv.append(prompt)
     os.execvp("codex", argv)

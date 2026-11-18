@@ -108,10 +108,8 @@ the names say which one drives the thread. The ending's name is not git's:
 a worktree's detached HEAD is spelled out as `git worktree add --detach`
 in the Design and nowhere else.
 
-**Unattended** — the settings a thread runs under when no one will answer
-an approval prompt: approvals never and the sandbox off,
-`UNATTENDED_SETTINGS` in launch.py. Which entries pass them is a decision
-in force (settings follow attendance).
+**Unattended** — a workspace thread runs without a human at the terminal.
+An Imp runs this way and waits for the outcome.
 
 ## What workspace_thread commits to
 
@@ -153,14 +151,18 @@ the turn's items into the Run log, and returns a `TurnResult` (status,
 error, last agent message) for an Imp to turn into an exit code.
 `opening_prompt(prompt)` is the one check the turn-starting endings share:
 the prompt, or a `ValueError` when there is none to send. An Imp calls
-`prepare` with `UNATTENDED_SETTINGS`, adding a `model` or `config` when its
-Manifest configures one, and ends with `run_turn`.
+`prepare`, adding a `model` or `config` when its Manifest configures one,
+and ends with `run_turn`.
 
 All entries explicitly default to `model: gpt-6.2-sol` and
 `serviceTier: default`, independent of daemon or UI preferences. Library
-callers may supply explicit overrides in `settings`. The launcher checks
-the resolved model and tier in the daemon's `thread/start` response; a
-mismatch stops the launch before any opening turn and reports the thread ID.
+callers may override the model and tier in `settings`.
+
+Every entry runs without the Codex sandbox so workers can access host GPUs.
+On-request approvals go to Codex's automatic reviewer. The
+launcher checks the daemon's resolved sandbox, approval policy, reviewer,
+model, and tier before starting work. A mismatch stops the launch and
+reports the thread ID.
 
 What the launcher guarantees by the time any ending begins:
 
@@ -224,16 +226,15 @@ Every entry runs the same steps; only the ending differs.
    outside the clone, one inside it, and from a nested repo under its
    `sources/`).
 5. **Thread.** Ensure Codex's daemon is up, connect to its socket, send
-   `thread/start` with the worktree as cwd and the caller's approval and
-   sandbox settings (Decisions in force: settings follow attendance), then
+   `thread/start` with the worktree as cwd and the worker permissions, then
    `thread/name/set`, then a no-op `thread/section/move` so the daemon
    writes the thread's rollout file: it otherwise writes nothing until a
    turn lands, and `codex resume` reads from disk, so a thread with no
    turn yet fails to resume (codex.py, `persist_thread`, has what else was
    tried). This step being the same for every entry is what makes their
    workspace threads the same rows in the command center.
-6. **Ending.** Attach: exec `codex resume <id>` in the worktree, with the
-   opening prompt when there is one. Detach: send `turn/start` with the
+6. **Ending.** Attach: exec `codex resume` in the worktree with the same worker
+   permissions, the thread ID, and any opening prompt. Detach: send `turn/start` with the
    prompt and return; the library hands back the turn id, the executable
    prints the thread id. Wait: send `turn/start` with the prompt, stream
    the thread's events into the Run log, return the turn's outcome. In
@@ -253,7 +254,7 @@ mid-run.
 Verified against codex-cli 0.162.1: the daemon's socket,
 `$CODEX_HOME/app-server-control/app-server-control.sock` (a symlink into
 `/tmp`; JSON-RPC 2.0 over WebSocket, mode 0600, no token), accepts
-`initialize`, `thread/start {cwd, approvalPolicy, sandbox, model, config}`,
+`initialize`, `thread/start {cwd, approvalPolicy, approvalsReviewer, sandbox, model, serviceTier, config}`,
 `thread/name/set` and `turn/start {input, outputSchema}` with no login; the
 name lands in the state DB and `session_index.jsonl` before any turn;
 `codex exec resume <name>` then resolves it; a turn keeps running after the
@@ -289,16 +290,6 @@ through them, and nothing placed there is safe.
 - The prompt check is the ending's, not the assignment's. `opening_prompt`
   lives in launch.py beside `start_turn`; an assignment may lack a prompt,
   and only an ending that starts a turn refuses that.
-- Settings follow attendance, not the entry. `UNATTENDED_SETTINGS` is for
-  a thread no one will answer, which is every Imp's: a thread that paused
-  for approval in a Run would hang, and the imp design record's
-  constraints ask for no hardening, so the imps keep the settings they ran
-  under with `codex exec`. The executable and the MCP tool pass the user's
-  defaults in every ending, detach included, so a detached thread can
-  pause for an approval that only a human watching the command center can
-  give. That is right when a human detached it and open when an agent
-  did; whether the MCP tool should launch unattended is to be settled the
-  first time one of its threads hangs.
 - The executable has no wait ending. An Imp needs the output schema, the
   streamed log and the `TurnResult`, which is the library's shape, and
   nothing else has asked to block on a turn from a shell.
@@ -373,10 +364,7 @@ progress, blockers, and completion through Codex's native messaging tool.
 The result contains `thread_id`, `turn_id`, `name` (the typed title), and
 `worktree` (ending in the title's slug) after the opening turn starts.
 
-The tool's ending is detach with the model and tier defaults above and the
-user's approval and sandbox defaults, as
-`workspace-thread new --detach` is; its failures are those in What
-workspace_thread commits to, surfaced as the tool's error.
+The tool uses the detach ending. Launch failures surface as tool errors.
 
 When a parent is supplied, the opening turn is a short handshake that replies
 `WORKSPACE_THREAD_READY` without starting the assignment. The orchestrator

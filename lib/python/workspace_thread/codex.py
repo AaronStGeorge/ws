@@ -27,6 +27,11 @@ from websockets.sync.client import ClientConnection, unix_connect
 
 CLIENT_INFO = {"name": "workspace_thread", "title": "ws-template workspace_thread", "version": "0.1.0"}
 
+# Both thread/start and the interactive resume command set these explicitly.
+WORKER_SANDBOX = "danger-full-access"
+WORKER_APPROVAL_POLICY = "on-request"
+WORKER_APPROVALS_REVIEWER = "auto_review"
+
 # Codex's daemon prints JSON on stdout for `daemon start`; the socket path is
 # in it, but it is also a fixed location under CODEX_HOME, read directly so
 # `connect` works without having been the one to start the daemon.
@@ -127,20 +132,27 @@ class Client:
     def start_thread(self, cwd: Path, settings: dict[str, Any]) -> dict[str, Any]:
         """Create a thread with ``cwd``; returns the daemon's thread document.
 
-        Explicit model and tier defaults keep daemon or UI preferences from
-        selecting ultrafast workers. Callers can still request overrides.
-        Check the daemon's resolved settings before allowing an opening turn.
+        Callers can override the model and tier. Workers need host GPU
+        access, so all entries launch without the Codex sandbox.
         """
         params = {
             "cwd": str(cwd),
             "model": "gpt-6.2-sol",
             "serviceTier": "default",
             **settings,
+            "approvalPolicy": WORKER_APPROVAL_POLICY,
+            "approvalsReviewer": WORKER_APPROVALS_REVIEWER,
+            "sandbox": WORKER_SANDBOX,
         }
         result = self.request("thread/start", params)
-        for key in ("model", "serviceTier"):
-            expected = params[key]
-            actual = result.get(key)
+        expected_settings = {
+            key: params[key] for key in ("model", "serviceTier", "approvalPolicy", "approvalsReviewer")
+        }
+        # The app-server accepts a sandbox mode and returns a tagged policy.
+        expected_settings["sandbox"] = "dangerFullAccess"
+        resolved = {**result, "sandbox": result.get("sandbox", {}).get("type")}
+        for key, expected in expected_settings.items():
+            actual = resolved.get(key)
             if actual != expected:
                 raise RuntimeError(
                     f"thread {result['thread']['id']} resolved {key}={actual!r}; "

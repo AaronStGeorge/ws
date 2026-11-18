@@ -24,7 +24,7 @@ import sys
 import time
 from pathlib import Path
 
-from workspace_thread import UNATTENDED_SETTINGS, prepare, run_turn
+from workspace_thread import prepare, run_turn
 
 SOURCESET = "ggml-staging-automation"
 
@@ -215,9 +215,7 @@ def main():
     # and making the worktree is the same work either way. A worktree left
     # by an earlier Run of the same PR makes this fail; remove it
     # (`git worktree remove .workspace-threads/<slug>`) before relaunching.
-    thread, client = prepare(
-        slug, SOURCESET, settings=UNATTENDED_SETTINGS, log=sys.stderr
-    )
+    thread, client = prepare(slug, SOURCESET, log=sys.stderr)
     wsdir = thread.worktree
     clone = wsdir / "sources" / "ggml-staging-automation"
     run_to_log(["git", "checkout", head_branch], cwd=clone, check=True)

@@ -29,7 +29,7 @@ import sys
 import time
 from pathlib import Path
 
-from workspace_thread import UNATTENDED_SETTINGS, prepare, run_turn
+from workspace_thread import prepare, run_turn
 
 # The sourceset the workspace thread loads: the staging clone plus the shared build
 # driver as its asset, which the agent runs as `sources/build.py`.
@@ -485,9 +485,7 @@ def main():
     # command center as the Run does in `impctl runs`. A worktree left by an
     # earlier Run of the same PR makes this fail: remove it (`git worktree
     # remove .workspace-threads/<slug>`) before relaunching under a fresh Run Id.
-    thread, client = prepare(
-        slug, SOURCESET, settings=UNATTENDED_SETTINGS, log=sys.stderr
-    )
+    thread, client = prepare(slug, SOURCESET, log=sys.stderr)
     wsdir = thread.worktree
     sources = wsdir / "sources"
 

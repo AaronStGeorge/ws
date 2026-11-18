@@ -40,7 +40,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from workspace_thread import UNATTENDED_SETTINGS, cli, prepare, run_turn
+from workspace_thread import cli, prepare, run_turn
 from workspace_thread.codex import Client, socket_path
 
 ONE_WORD_PROMPT = "Reply with exactly the word OK and do nothing else."
@@ -155,9 +155,12 @@ class EndingTests(unittest.TestCase):
         with patch("workspace_thread.launch.os.execvp", side_effect=lambda file, argv: execs.append(argv)):
             self.assertEqual(cli.main(["new", bead_id, "--prompt", EXTRA_PROMPT]), 0)
         self.assertEqual(len(execs), 1)
-        codex, resume, thread_id, opening = execs[0]
+        *command, thread_id, opening = execs[0]
         self.delete_thread_in_cleanup(thread_id)
-        self.assertEqual((codex, resume), ("codex", "resume"))
+        self.assertEqual(command, [
+            "codex", "resume", "--sandbox", "danger-full-access",
+            "--ask-for-approval", "on-request", "--config", "approvals_reviewer=auto_review",
+        ])
         self.assertIn(f"br show {bead_id} --json", opening)
         self.assertTrue(opening.endswith(f"\n\n{EXTRA_PROMPT}"), opening)
         worktree = self.workspace / ".workspace-threads" / bead_id
@@ -195,12 +198,12 @@ class EndingTests(unittest.TestCase):
         self.assertEqual(statuses, ["completed"], thread["turns"])
         self.assert_thread_on_daemon(thread_id, title, worktree)
 
-    def test_wait_runs_a_turn_to_completion_under_unattended_settings(self) -> None:
+    def test_wait_runs_an_unattended_turn_to_completion(self) -> None:
         run_id = f"e2e-wait-{os.getpid()}"
         # A real file, as an Imp's Run log is: prepare hands it to git as stdout.
         log_path = self.root / "run.log"
         with log_path.open("w") as log:
-            thread, client = prepare(run_id, "sample", settings=UNATTENDED_SETTINGS, workspace=self.workspace, log=log)
+            thread, client = prepare(run_id, "sample", workspace=self.workspace, log=log)
             self.delete_thread_in_cleanup(thread.thread_id)
             try:
                 result = run_turn(client, thread, ONE_WORD_PROMPT, log=log)

@@ -102,8 +102,10 @@ def make_server(workspace: Path, default_sourcesets_dir: Path | None = None) -> 
         manifest there to launch on sources the checked-in sourcesets do not
         pin, such as a repository at a particular branch.
         Pass the calling thread's ID as parent_thread_id for replies. Uses
-        gpt-6.2-sol with the default service tier. With a parent, the first turn is a short
-        startup handshake: wait for it to finish, then use the built-in
+        gpt-6.2-sol with the default service tier. Workers run without the
+        Codex sandbox and route approval requests to the automatic reviewer.
+        With a parent, the first turn is a short startup handshake.
+        Wait for it to finish, then use the built-in
         send_message_to_thread to begin the assignment with native tools.
         Use built-in thread tools to read, message, and wait afterward.
         An existing worktree is refused, never replaced or reused.

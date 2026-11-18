@@ -9,7 +9,6 @@ the ending differs.
 """
 
 from .launch import (
-    UNATTENDED_SETTINGS,
     WorkspaceThread,
     TurnResult,
     attach,
@@ -21,7 +20,6 @@ from .launch import (
 from .workspace import main_checkout
 
 __all__ = [
-    "UNATTENDED_SETTINGS",
     "WorkspaceThread",
     "TurnResult",
     "attach",
