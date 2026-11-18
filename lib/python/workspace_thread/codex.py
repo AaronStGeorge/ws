@@ -133,7 +133,7 @@ class Client:
         """
         params = {
             "cwd": str(cwd),
-            "model": "gpt-6-sol",
+            "model": "gpt-6.2-sol",
             "serviceTier": "default",
             **settings,
         }

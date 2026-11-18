@@ -156,7 +156,7 @@ the prompt, or a `ValueError` when there is none to send. An Imp calls
 `prepare` with `UNATTENDED_SETTINGS`, adding a `model` or `config` when its
 Manifest configures one, and ends with `run_turn`.
 
-All entries explicitly default to `model: gpt-6-sol` and
+All entries explicitly default to `model: gpt-6.2-sol` and
 `serviceTier: default`, independent of daemon or UI preferences. Library
 callers may supply explicit overrides in `settings`. The launcher checks
 the resolved model and tier in the daemon's `thread/start` response; a
