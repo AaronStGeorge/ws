@@ -15,7 +15,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sourceset import SOURCES_DIR, load_sourceset, read_sourceset
+from sourceset import SOURCES_DIR, Repository, load_sourceset, read_sourceset
 
 # Commits and tags need an identity and must not wait on a signing key.
 GIT = [
@@ -33,7 +33,7 @@ def git(repo: Path, *args: str) -> str:
     ).stdout.strip()
 
 
-def write_manifest(sourcesets_dir: Path, name: str, repos: list[dict[str, str]]) -> Path:
+def write_manifest(sourcesets_dir: Path, name: str, repos: list[Repository]) -> Path:
     directory = sourcesets_dir / name
     directory.mkdir(parents=True)
     (directory / "sourceset.json").write_text(json.dumps({"repos": repos}))
@@ -84,6 +84,26 @@ class SourcesetTests(unittest.TestCase):
         self.assertFalse(os.path.isabs(os.readlink(link)), "relative, so a moved workspace keeps its links")
         self.assertEqual(link.resolve(), (self.assets / "build.py").resolve())
         self.assertEqual(link.read_text(), "print('asset')\n")
+
+    def test_additional_remotes_are_configured_without_fetching(self):
+        fork = self.root / "fork.git"
+        git(self.root, "clone", "-q", str(self.upstream), str(fork))
+        git(fork, "branch", "develop")
+        write_manifest(self.sourcesets, "with-fork", [{
+            "url": str(self.upstream),
+            "ref": "main",
+            "remotes": {"fork": str(fork)},
+        }])
+
+        chosen = read_sourceset(self.sourcesets, "with-fork")
+        with open(os.devnull, "w") as log:
+            clone = load_sourceset(chosen, self.workspace, log) / "thing"
+
+        self.assertEqual(git(clone, "rev-parse", "--abbrev-ref", "@{upstream}"), "origin/main")
+        self.assertEqual(git(clone, "remote", "get-url", "fork"), str(fork))
+        self.assertEqual(git(clone, "branch", "-r", "--list", "fork/*"), "")
+        git(clone, "fetch", "fork", "develop")
+        self.assertEqual(git(clone, "rev-parse", "fork/develop"), git(fork, "rev-parse", "develop"))
 
     def test_a_sourceset_without_assets_has_none(self):
         write_manifest(self.sourcesets, "bare", [])

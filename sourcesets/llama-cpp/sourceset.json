@@ -1,8 +1,11 @@
 {
   "repos": [
     {
-      "url": "git@github.com:AMD-Ecosystem/llama.cpp.git",
-      "ref": "hrx-graph-develop-v2"
+      "url": "https://github.com/ggml-org/llama.cpp.git",
+      "ref": "master",
+      "remotes": {
+        "amd": "git@github.com:AMD-Ecosystem/llama.cpp.git"
+      }
     },
     {"url": "git@github.com:ROCm/hrx-system.git"}
   ]

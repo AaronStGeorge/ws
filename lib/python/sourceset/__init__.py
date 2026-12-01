@@ -29,6 +29,7 @@ import re
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
+from typing import NotRequired, TypedDict
 
 # The default sourcesets directory, relative to the workspace. Every caller
 # can be told another; the loader itself only ever takes a directory.
@@ -43,10 +44,16 @@ NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 __all__ = ["SOURCESETS_DIR", "SOURCES_DIR", "Sourceset", "load_sourceset", "read_sourceset"]
 
 
+class Repository(TypedDict):
+    url: str
+    ref: NotRequired[str]
+    remotes: NotRequired[dict[str, str]]
+
+
 @dataclass(frozen=True)
 class Sourceset:
     name: str
-    repos: list[dict[str, str]]
+    repos: list[Repository]
     assets: Path | None
 
 
@@ -82,7 +89,7 @@ def clone_destination(sources: Path, url: str) -> Path:
     return sources / url.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
 
 
-def clone(repo: dict[str, str], sources: Path, log) -> Path:
+def clone(repo: Repository, sources: Path, log) -> Path:
     """Clone one sourceset repo into ``sources``, child output to ``log``."""
     destination = clone_destination(sources, repo["url"])
     subprocess.run(
@@ -96,6 +103,13 @@ def clone(repo: dict[str, str], sources: Path, log) -> Path:
         # detaches. Both are git's own defaults.
         subprocess.run(
             ["git", "-C", str(destination), "checkout", repo["ref"]],
+            check=True,
+            stdout=log,
+            stderr=log,
+        )
+    for name, url in repo.get("remotes", {}).items():
+        subprocess.run(
+            ["git", "-C", str(destination), "remote", "add", "--", name, url],
             check=True,
             stdout=log,
             stderr=log,

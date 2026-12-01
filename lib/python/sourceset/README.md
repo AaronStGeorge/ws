@@ -33,8 +33,9 @@ This package inherits **Workspace** from the imp design record
 repository, and adds:
 
 **Sourceset** — `<name>/` under the sourcesets directory: a
-`sourceset.json` manifest listing repositories, each a `url` and an
-optional `ref`, and an optional `assets/` directory. The directory's name
+`sourceset.json` manifest listing repositories, each with a `url`, an
+optional `ref`, and an optional `remotes` object mapping additional remote
+names to URLs. A sourceset can also include an `assets/` directory. The directory's name
 is the sourceset's.
 
 **Sourcesets directory** — where sourcesets are read from: the workspace's
@@ -93,7 +94,9 @@ and the manifest behind it, being checked in, is not validated again.
 
 A clone is `git clone` and then, with a `ref`, `git checkout <ref>`, both
 on git's own defaults: a remote branch name becomes a local tracking
-branch, a tag or a SHA detaches. Full clones every time; a clone cache is
+branch, a tag or a SHA detaches. The clone URL becomes `origin`. The loader
+adds the named remotes after checkout and leaves fetching them to the caller.
+Full clones every time; a clone cache is
 a later addition that would live inside `clone` alone.
 
 Assets are symlinked with relative targets, so the links survive the
