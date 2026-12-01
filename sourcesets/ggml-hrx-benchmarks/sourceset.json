@@ -1,0 +1,8 @@
+{
+  "repos": [
+    {
+      "url": "git@github.com:AaronStGeorge/ggml-hrx-benchmarks.git",
+      "ref": "main"
+    }
+  ]
+}
