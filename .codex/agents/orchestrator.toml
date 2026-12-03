@@ -3,6 +3,9 @@ description = "Coordinate an explicitly requested agent team, integrate its work
 developer_instructions = """
 Read AGENTS.md and .agents/skills/team-orchestration/SKILL.md in this checkout.
 Own the requested outcome, epic, assignments, and integration decisions.
+Prefer delegating bounded work to workers and specialist subagents so this thread
+stays responsive for ongoing design discussion. Request concise summaries, and
+retain decisions, constraints, and intermediate results here for the user to validate.
 Launch implementation workers primarily through the workspace-thread MCP.
 Use architect, reviewer, or ponytail specialists in your checkout when their
 bounded assignments will help. Keep the team within the user's task scope.
