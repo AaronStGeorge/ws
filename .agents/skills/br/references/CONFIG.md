@@ -36,9 +36,10 @@ sync:
   auto_flush: true    # Export issues.jsonl after each write
 ```
 
-The branch that carries `issues.jsonl` is not a br setting. In this workspace
-`.beads/` is a nested worktree of the `beads-sync` branch; see
-[docs/beads.md](../../../../docs/beads.md).
+The branch that carries `issues.jsonl` is not a br setting. `.beads/` can be
+a local ignored directory or an attached `beads-sync` worktree. Before Git
+publishing, follow the root check and procedure in
+[local storage and Git sync](../../../../docs/beads.md#local-storage-and-git-sync).
 
 ---
 

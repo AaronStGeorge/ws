@@ -24,7 +24,7 @@ metadata:
 | **ALWAYS use `--json`** | Structured output for parsing; `--format toon` for reduced tokens |
 | **NEVER run bare `bv`** | Blocks session in interactive TUI mode |
 | **Sync is `br sync`, publish is git** | `br sync` moves data between the DB and `issues.jsonl` only; both directions run automatically around every command |
-| **Git is YOUR job, inside `.beads/`** | `.beads/` is a nested worktree of the `beads-sync` branch ([docs/beads.md](../../../docs/beads.md)); publish with `git -C .beads ...`, never `git add .beads/` from the main checkout, where it is gitignored |
+| **Verify the store before Git publishing** | `.beads/` may be a local ignored directory; follow the [guarded sync procedure](../../../docs/beads.md#local-storage-and-git-sync) and the task's publishing policy. Never stage `.beads/` from the main checkout |
 | **No cycles allowed** | `br dep cycles` must return empty |
 | **Resolve actor at runtime** | Use `ACTOR="${BR_ACTOR:-assistant}"` and pass `--actor "$ACTOR"` |
 
@@ -44,10 +44,10 @@ br update --actor "$ACTOR" <id> --status in_progress
 # 4. Complete
 br close --actor "$ACTOR" <id> --reason "Implemented X"
 
-# 5. Publish (br never runs git; .beads/ is its own worktree)
-git -C .beads pull --rebase
-git -C .beads add -A && git -C .beads commit -m "feat: X (<id>)" && git -C .beads push
 ```
+
+For Git publishing, follow the [guarded sync procedure](../../../docs/beads.md#local-storage-and-git-sync).
+Agent-team work does not push automatically.
 
 ## Essential Commands
 
@@ -155,19 +155,11 @@ br sync --import-only                # Force import JSONL to DB (after a pull br
 br sync --merge                      # Three-way merge after a pull conflicts in issues.jsonl
 ```
 
-Moving beads between machines is a git round trip inside `.beads/`, which is
-a nested worktree of the orphan `beads-sync` branch (see
-[docs/beads.md](../../../docs/beads.md)):
-
-```bash
-git -C .beads pull --rebase
-git -C .beads add -A && git -C .beads commit -m "Update issues" && git -C .beads push
-```
-
-A fresh clone with no `.beads/` attaches the store with:
-```bash
-git fetch origin beads-sync && git worktree add .beads beads-sync
-```
+Git setup and publishing follow the
+[local storage and Git sync procedure](../../../docs/beads.md#local-storage-and-git-sync).
+It distinguishes local stores from attached sync worktrees and checks the
+Git root before mutations. Follow the task's publishing policy; agent-team
+work does not push automatically.
 
 ### System and Diagnostics
 
@@ -246,13 +238,10 @@ release_file_reservations(...)
 
 ## Session Ending Pattern
 
-Before ending any work session:
-
-```bash
-git -C .beads pull --rebase
-git -C .beads add -A && git -C .beads commit -m "Update issues" && git -C .beads push
-git -C .beads status -sb  # MUST show no changes and not "ahead"
-```
+Preserve task outcomes in Beads and report any remaining sync work. If Git
+publishing is part of the task, use the
+[guarded sync procedure](../../../docs/beads.md#local-storage-and-git-sync).
+Agent-team work leaves changes local without an automatic push.
 
 ## Standard Agent Workflow (Full)
 
@@ -280,10 +269,10 @@ br close --actor "$ACTOR" <id> --reason "Implemented X in commit abc123"
 br ready --json
 br blocked --json
 
-# 7. Publish
-git -C .beads pull --rebase
-git -C .beads add -A && git -C .beads commit -m "feat: X (<id>)" && git -C .beads push
 ```
+
+Use the [guarded sync procedure](../../../docs/beads.md#local-storage-and-git-sync)
+when Git publishing is part of the task; agent-team work does not push automatically.
 
 ## Triage Decision Matrix
 
@@ -336,11 +325,10 @@ which br                     # Verify br is installed
 
 **"Database locked"**: Check for other `br` processes with `pgrep -f "br "`.
 
-**`.beads/` missing** (fresh clone): the store is a nested worktree of the
-`beads-sync` branch, not part of `main`:
-```bash
-git fetch origin beads-sync && git worktree add .beads beads-sync
-```
+**`.beads/` missing** (fresh clone): it is ignored by the main checkout.
+See [local storage and Git sync](../../../docs/beads.md#local-storage-and-git-sync)
+for the configured sync-worktree setup; an existing local store must not be
+mistaken for an attached worktree.
 
 **Verbose debugging:**
 ```bash

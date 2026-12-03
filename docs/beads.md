@@ -12,23 +12,36 @@ carry, how a spec and its implementation beads relate, and what belongs in
 bead text. `/to-spec` and `/to-tickets` write beads by these conventions;
 workspace threads and Imps read them.
 
-## The store syncs on its own branch
+## Local storage and Git sync
 
-`.beads/` is a nested git worktree of the orphan branch `beads-sync`. That
-branch tracks `issues.jsonl`, `config.yaml`, `metadata.json` and br's own
-`.gitignore`, nothing else. The main checkout ignores `.beads/` entirely, so
-bead edits never appear in `main`'s history, and the SQLite database,
-`.br_history/`, `.br_recovery/` and `artifacts/` stay on the machine that
-made them.
+The main checkout ignores `.beads/`. A store can be an ordinary local
+directory, or it can use the configured sync layout: a nested git worktree
+of the orphan branch `beads-sync`. Workspace sync policy is to track only
+`issues.jsonl`, `config.yaml`, `metadata.json` and br's own `.gitignore`.
+Keep the SQLite database, `.br_history/`, `.br_recovery/` and `artifacts/`
+out of Git. This is a publishing convention, not an exclusion enforced by
+`br` or guaranteed by an existing `.gitignore`.
 
 `br` exports `issues.jsonl` after every write and imports a newer one before
-the next command (`sync.auto_flush` and `sync.auto_import`, both on), so
-moving beads between machines is a git round trip inside `.beads/`:
+the next command (`sync.auto_flush` and `sync.auto_import`, both on). This
+does not attach a Git worktree or publish anything.
+
+Before running Git sync commands, verify that
+`git -C .beads rev-parse --show-toplevel` is the absolute `.beads` path.
+If it resolves to the parent workspace, `.beads` is only a local store and
+Git commands there would act on the parent checkout. Stop without running
+the sync commands. For an attached sync worktree:
 
 ```bash
-git -C .beads pull --rebase
-git -C .beads add -A && git -C .beads commit -m "Update beads"
-git -C .beads push
+beads_root="$(cd .beads && pwd -P)"
+if [ "$(git -C "$beads_root" rev-parse --show-toplevel)" = "$beads_root" ]; then
+  git -C "$beads_root" pull --rebase &&
+    git -C "$beads_root" add -- issues.jsonl config.yaml metadata.json .gitignore &&
+    git -C "$beads_root" commit --only -m "Update beads" -- issues.jsonl config.yaml metadata.json .gitignore &&
+    git -C "$beads_root" push
+else
+  printf '%s\n' '.beads is a local store; no Git sync performed.' >&2
+fi
 ```
 
 A clone without a store attaches one with
@@ -72,10 +85,36 @@ frontier: it lists beads whose blockers are closed, and lists the epic only
 once every child has closed. The orchestrator owns the epic and closes it;
 nothing that works a child bead closes or edits the epic.
 
+## Retain knowledge and reclaim disk space
+
+Before removing task outputs, record what future work can reuse in the bead:
+findings, decisions and failed approaches with their reasons, reproduction
+commands and exact revisions or tool versions, and compact validation or
+benchmark evidence. Include the conditions needed to interpret the results.
+Prefer a reproduction recipe and summary over retaining rebuildable binaries
+or large raw logs.
+
+Keep files that are likely to support follow-on work or are hard to recreate.
+Move those artifacts outside disposable worktrees before cleanup and record
+their stable location, purpose, and relevant revisions in the bead. The main
+workspace's `.beads/artifacts/<bead-id>/` can hold necessary local files, but
+these files are machine-local. `br` does not embed them in the bead or
+export them into JSONL, and workspace sync policy excludes them from Git.
+They need deliberate separate storage or transfer. When another
+machine needs them, use an authorized shared artifact store and reference
+it from the bead.
+
+Once useful evidence and necessary artifacts are retained, remove task-owned
+disposable build directories, caches, temporary logs, and intermediate files.
+Preserve shared models and caches, unrelated work, and unresolved changes.
+If an artifact's value or ownership is unclear, retain it and report why
+cleanup is incomplete.
+
 ## Paths and code in bead text
 
 Paths that identify a thing are welcome: a kernel file, a sourceset, a
 script. Paths that identify a moment are not: worktrees, build directories,
-evidence directories. Those are what rotted in earlier beads and had to be
-annotated as historical provenance afterwards. Code is often the clearest
-way to say something; use snippets wherever they communicate best.
+temporary evidence directories. Those are what rotted in earlier beads and
+had to be annotated as historical provenance afterwards. Stable references
+to retained artifacts follow the retention rules above. Code is often the
+clearest way to say something; use snippets wherever they communicate best.
