@@ -104,9 +104,8 @@ Codex's native tools do its waiting; the library all three, because the
 executable is built on it and an Imp waits. The prompt belongs to the
 assignment, not the ending: it says what the thread is for, not whether
 the caller stays. Attach and wait both keep the caller in the foreground;
-the names say which one drives the thread. The ending's name is not git's:
-a worktree's detached HEAD is spelled out as `git worktree add --detach`
-in the Design and nowhere else.
+the names say which one drives the thread. The detach ending leaves the
+Codex thread running in the background; its Git checkout uses a named branch.
 
 **Unattended** — a workspace thread runs without a human at the terminal.
 An Imp runs this way and waits for the outcome.
@@ -166,7 +165,8 @@ reports the thread ID.
 
 What the launcher guarantees by the time any ending begins:
 
-- A worktree of the workspace, on no branch, exists at `.workspace-threads/<slug>`,
+- A worktree of the workspace, on a new `users/astgeorg/workspace-<slug>-<attempt>`
+  branch starting at the main checkout's HEAD, exists at `.workspace-threads/<slug>`,
   with `sources/` holding the sourceset's repositories and assets, or empty
   when no sourceset was named.
 - A Codex thread named with the title exists on the daemon with the worktree
@@ -179,17 +179,18 @@ What the launcher guarantees by the time any ending begins:
 A title is any text with at least one ASCII letter or digit. Its slug,
 lowercase with runs of anything else collapsed to one hyphen, leading and
 trailing hyphens dropped, and at most 128 characters, names the worktree,
-so two titles with the same slug collide: the second is refused with the
-slug that collided and the `git worktree remove` that frees it, because
+so two titles with the same slug collide: the second is refused, because
 two workspace threads sharing a checkout would share each other's
-half-done work. This is what an Imp hits when a Run is relaunched for the
-same PR; removing the old worktree is part of the relaunch. A bead id or a
+half-done work. Each launch adds an eight-character random attempt ID to its
+branch name. Removing a worktree preserves that branch and its commits,
+and retrying the same title creates a fresh branch from the main checkout's
+current HEAD. No launch resets or reuses a branch. A bead id or a
 Run Id is already a slug and is its own; the bead id is still checked
 strictly where it is read back from `br`, because it goes verbatim into
 `br show`.
 
 Failures before the Codex thread exists (no such sourceset, a bead without a
-`sourceset:` label, a bead `br` does not know, a worktree in the way, a
+`sourceset:` label, a bead `br` does not know, a worktree or branch in the way, a
 detach with nothing to send) exit 1 with one line on stderr. The detach
 refusal is checked before anything is cut, so a refused detach leaves no
 worktree behind. A worktree that was cut before a later step failed, and a
@@ -205,12 +206,14 @@ Every entry runs the same steps; only the ending differs.
 1. **Name.** The bead id, or the given title. The Codex thread carries the
    title; the worktree carries its slug. For a detach, the opening prompt
    is checked here too.
-2. **Worktree.** `git worktree add --detach` of the workspace at
+2. **Worktree.** `git worktree add -b users/astgeorg/workspace-<slug>-<attempt> <path> HEAD`
+   from the main checkout creates a workspace checkout at
    `.workspace-threads/<slug>` inside the clone, gitignored like `.imp/`, so
    a workspace thread's worktree is spelled after its Codex thread and its
    bead, and everything about a workspace stays in the workspace. The
-   workspace worktree takes no branch; only sourceset checkouts would, and
-   that is part of the open bead process. `sources/` is gitignored, so it
+   worker branch advances independently of the main checkout and remains
+   after worktree removal. Sourceset repositories have their own branch
+   choices. `sources/` is gitignored, so it
    starts empty. `models/` is a relative symlink to the main checkout's
    `models/`, sharing downloaded models across threads. The link is created
    even if the main checkout has no models yet; it becomes usable when that
@@ -307,8 +310,9 @@ through them, and nothing placed there is safe.
   dumb Daemon client; git worktrees, sourcesets and Codex's daemon are all
   outside that boundary, and the launcher is a Client of `impd` when it
   launches a Run.
-- The bead process beyond the opening prompt (claiming, branching, handoff
-  and close) is unspecified on purpose, to be discovered by use.
+- The launcher supplies the workspace branch and opening assignment.
+  Team claims, specialist delegation, handoff, integration, and closure
+  belong to the [team-orchestration skill](../../../.agents/skills/team-orchestration/SKILL.md).
 - Sourceset loading is the sourceset package's; the launcher hands it a
   name. It lived here until 2026-10-20, when filling the main checkout's
   `sources/` by hand meant importing a thread library. That by-hand door
@@ -388,9 +392,19 @@ conversation if necessary. Verify tool visibility before using a new server.
 Python edits do not hot-reload an already-running server; restart its MCP
 process when upgrading it, rather than only reloading unchanged configuration.
 Fresh worktrees use workspace HEAD and fresh repository clones: commit needed
-workspace changes and publish needed source changes before launch.
+workspace changes before launch. Make needed source commits reachable from
+the sourceset's repository URL and ref; a local repository can supply
+unpushed commits through `sourcesets_dir`.
 
 ## Tests
+
+`test/workspace_thread_worktree_test.py` uses temporary Git repositories to
+check branch isolation, committed starting state, and preservation of an
+existing worker branch. It makes no model calls:
+
+```sh
+.venv/bin/python -m unittest test.workspace_thread_worktree_test
+```
 
 `test/workspace_thread_e2e_test.py` is the three endings against the real
 daemon, a real `br` bead and real turns, which are model calls billed to

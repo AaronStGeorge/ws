@@ -36,6 +36,12 @@ says how to launch one with `workspace_threads.create_workspace_thread`.
 Ordinary threads and subagents share the caller's checkout and provision no
 worktree or sourceset, which suits work meant to share it, such as a review.
 
+For a requested agent team, follow the
+[team-orchestration skill](.agents/skills/team-orchestration/SKILL.md).
+Predefined roles live in `.codex/agents/`. Orchestrators and workers may
+delegate bounded specialist tasks within the authorized team assignment;
+specialists share their caller's checkout and advise unless handed an edit.
+
 ## Local models
 
 Local GGUF files are stored in `models/` at the main workspace root. Check there

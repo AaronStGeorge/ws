@@ -88,9 +88,8 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         finally:
             client.close()
-        # The id, not the title: a title can be reused once its worktree is
-        # removed, and the id is what `codex queue --thread` and `codex
-        # resume` both take without ambiguity.
+        # The id is what `codex queue --thread` and `codex resume` both
+        # take without ambiguity.
         print(thread.thread_id)
         return 0
 

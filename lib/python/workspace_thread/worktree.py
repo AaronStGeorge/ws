@@ -1,8 +1,10 @@
-"""A workspace thread's worktree: a detached checkout of the workspace at ``.workspace-threads/<slug>``.
+"""A workspace thread's checkout and branch, both named for its assignment.
 
-The worktree is cut from the main checkout's HEAD and takes no branch: the
-workspace itself is not what a workspace thread works on, its ``sources/``
-are, and those are the sourceset's clones with branches of their own.
+The worktree starts at the main checkout's HEAD on a new
+``users/astgeorg/workspace-<slug>-<attempt>`` branch. Each attempt gets its
+own branch so removing a worktree permits a retry without losing earlier
+worker commits. Existing branches are never reset or reused.
+Repositories under ``sources/`` are separate clones with their own branches.
 ``.workspace-threads/`` is gitignored, like ``.imp/``, so a workspace
 thread's worktree never shows up as
 untracked in the main checkout, and ``br`` run inside it finds the main
@@ -14,6 +16,7 @@ from __future__ import annotations
 import os
 import subprocess
 from pathlib import Path
+from uuid import uuid4
 
 from .workspace import workspace_threads_dir
 
@@ -30,12 +33,12 @@ def create(workspace: Path, name: str, slug: str, log) -> Path:
     if path.exists():
         raise FileExistsError(
             f"title {name!r} slugifies to {slug!r}, and that slug already has a "
-            f"worktree: {path}; remove it with `git worktree remove {path}` to "
-            f"use the slug again"
+            f"worktree: {path}; inspect it before retrying with a new title"
         )
     path.parent.mkdir(exist_ok=True)
+    branch = f"users/astgeorg/workspace-{slug}-{uuid4().hex[:8]}"
     subprocess.run(
-        ["git", "-C", str(workspace), "worktree", "add", "--detach", str(path), "HEAD"],
+        ["git", "-C", str(workspace), "worktree", "add", "-b", branch, str(path), "HEAD"],
         check=True,
         stdout=log,
         stderr=log,
