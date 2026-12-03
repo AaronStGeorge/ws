@@ -105,7 +105,8 @@ review does not cover later edits.
 ## Integration, completion, and recovery
 
 Workers hand back repository names, base/result commits, validation,
-unresolved findings, and any remaining dirty state. The orchestrator
+unresolved findings, remaining dirty state, and specialist thread IDs and
+completion status. The orchestrator
 accepts the evidence, integrates locally, resolves conflicts, and validates
 the combined result. Source clones may require fetching commits directly
 from their local paths before integration. Close accepted worker beads,
@@ -113,12 +114,35 @@ then the epic when every required child is complete. Do not push code or
 the Beads branch automatically. Only the orchestrator coordinates Git
 operations on the shared `.beads` worktree.
 
-Archive completed threads and remove worktrees only after the required
-commits are preserved and all relevant threads have stopped. Removing a
-worktree retains its named branch. Inspect untracked source clones and
-other artifacts before removal; do not force removal to bypass unexplained
-changes. An existing workspace path is refused on relaunch. After its
-work is preserved and its worktree removed, a retry uses a fresh branch.
+After a worker's changes are fully integrated and validated, the orchestrator
+cleans up that worker as part of completion:
+
+1. Collect the worker and specialist results and confirm their turns and
+   commands have finished. Archiving is not a substitute for stopping work.
+2. Archive the worker and its completed specialists with native
+   `set_thread_archived`. Check the run roster for specialists not covered
+   by descendant archival. Archive completed specialists launched directly
+   by the orchestrator too; leave the user's orchestrator conversation open.
+3. Check integration and dirty state in every affected repository, including
+   ignored clones under `sources/`. Preserve required artifacts and any
+   unexplained changes. A clean workspace-root status alone is insufficient.
+4. Remove the worker worktree with `git worktree remove`. Remove known
+   disposable outputs when needed; unlink shared-asset symlinks without
+   deleting their targets. Do not force removal past unexplained changes.
+5. Delete the worker's local branch after verifying its work is in the
+   intended integration branch. Prefer an ancestry check against that
+   target and `git branch -d`. For cherry-picked or squashed integration,
+   verify the complete changes are present before retiring the old history;
+   never force-delete solely to bypass Git's unmerged-branch warning.
+
+Apply cleanup to the recorded worker resources, not a sweep of unrelated
+branches or worktrees. Keep the integration branch and shared Beads/model
+stores. Record the integration revision and cleanup outcome in the run note.
+If unresolved changes, active commands, or needed artifacts prevent cleanup,
+retain those resources and report the reason. Removing a worktree alone
+retains its branch, so branch deletion is an explicit completion step.
+An existing workspace path is refused on relaunch; a retry after cleanup
+creates a fresh branch.
 
 If a worker stops unexpectedly, confirm the old thread and its commands
 are inactive, inspect and preserve its changes, and then deliberately

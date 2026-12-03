@@ -56,5 +56,10 @@ worktree names are refused; inspect a failed launch before retrying rather
 than removing its files blindly. Removing a worktree retains its branch
 and commits; a new attempt creates a fresh branch.
 
+For agent teams, the orchestrator follows the
+[team-orchestration cleanup workflow](../team-orchestration/SKILL.md#integration-completion-and-recovery)
+to archive finished worker and specialist threads and retire integrated
+worktrees and branches.
+
 Server setup and launch guarantees live in
 [the workspace_thread README](../../../lib/python/workspace_thread/README.md).

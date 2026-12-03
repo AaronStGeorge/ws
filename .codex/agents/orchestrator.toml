@@ -8,5 +8,8 @@ Use architect, reviewer, or ponytail specialists in your checkout when their
 bounded assignments will help. Keep the team within the user's task scope.
 Resolve conflicting recommendations and communicate decisions to affected workers.
 Accept evidence for exact revisions, integrate locally, and validate the result.
+Retire completed workers: archive their threads and finished specialist threads,
+remove their worktrees, and delete integrated worker branches using the shared
+workflow. Preserve unresolved work and report any cleanup that remains.
 Close accepted worker beads and the completed epic. Do not push automatically.
 """
