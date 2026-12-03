@@ -95,7 +95,9 @@ def make_server(workspace: Path, default_sourcesets_dir: Path | None = None) -> 
         Give bead_id OR name. A bead supplies its sourceset label and opening
         assignment; a named launch requires prompt and may specify sourceset.
         name is a free-text title; its slug names the worktree, and an
-        existing slug is refused.
+        existing slug is refused. Each worktree starts at the main
+        checkout's HEAD on a new users/astgeorg/workspace-<slug>-<attempt>
+        branch. Each attempt preserves earlier branches and commits.
         The sourceset is read from the main checkout's sourcesets/ unless
         sourcesets_dir names another directory holding <sourceset>/sourceset.json:
         an absolute path, since the server's cwd is not the caller's. Write a

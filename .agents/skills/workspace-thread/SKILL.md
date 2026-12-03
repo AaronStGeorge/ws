@@ -7,8 +7,8 @@ description: Launch authorized bead-owned work or named tasks needing isolated s
 
 Use the `workspace_threads` MCP server's `create_workspace_thread` tool.
 It runs the same launcher as `workspace-thread new`; each workspace thread
-receives a detached worktree of the workspace and fresh clones of its
-sourceset repositories.
+receives a worktree on a new `users/astgeorg/workspace-<slug>-<attempt>` branch
+at the main checkout's HEAD and fresh clones of its sourceset repositories.
 
 Use this launcher for workspace threads. Ordinary threads and subagents
 inherit the caller's checkout; they do not provision a worktree of the
@@ -53,7 +53,8 @@ Fresh sourceset clones do not contain local uncommitted work. Make required
 source changes available before launch. Workspace thread worktrees start at
 HEAD, so commit required workspace instructions and assets first. Existing
 worktree names are refused; inspect a failed launch before retrying rather
-than removing its files blindly.
+than removing its files blindly. Removing a worktree retains its branch
+and commits; a new attempt creates a fresh branch.
 
 Server setup and launch guarantees live in
 [the workspace_thread README](../../../lib/python/workspace_thread/README.md).
