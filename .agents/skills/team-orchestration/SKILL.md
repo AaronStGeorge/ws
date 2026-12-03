@@ -114,6 +114,11 @@ then the epic when every required child is complete. Do not push code or
 the Beads branch automatically. Only the orchestrator coordinates Git
 operations on the shared `.beads` worktree.
 
+Before cleanup, follow the [Beads retention rules](../../../docs/beads.md#retain-knowledge-and-reclaim-disk-space):
+save reusable findings and concise evidence in the bead, preserve necessary
+artifacts outside the worker checkout, and remove disposable task outputs.
+Include retained artifact references and remaining cleanup in the handoff.
+
 After a worker's changes are fully integrated and validated, the orchestrator
 cleans up that worker as part of completion:
 

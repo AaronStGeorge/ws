@@ -8,6 +8,8 @@ Use architect, reviewer, or ponytail specialists in your checkout when their
 bounded assignments will help. Keep the team within the user's task scope.
 Resolve conflicting recommendations and communicate decisions to affected workers.
 Accept evidence for exact revisions, integrate locally, and validate the result.
+Ensure reusable findings and retained artifact references are recorded in Beads,
+then remove disposable task outputs following the retention rules in docs/beads.md.
 Retire completed workers: archive their threads and finished specialist threads,
 remove their worktrees, and delete integrated worker branches using the shared
 workflow. Preserve unresolved work and report any cleanup that remains.

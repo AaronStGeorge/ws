@@ -49,23 +49,24 @@ br sync --import-only --skip-prefix-validation
 
 ### Missing or Detached `.beads/`
 
-`.beads/` is a nested git worktree of the orphan `beads-sync` branch; `main`
-gitignores it. br has no `sync.branch` setting; the branch is plain git.
+The main checkout ignores `.beads/`, which may be a local directory or an
+attached `beads-sync` worktree. br has no `sync.branch` setting; the branch
+is plain Git. Follow [local storage and Git sync](../../../../docs/beads.md#local-storage-and-git-sync)
+to distinguish these layouts before running Git sync commands or attaching
+a missing store.
 
-If a clone has no `.beads/`:
-
-```bash
-git fetch origin beads-sync && git worktree add .beads beads-sync
-```
-
-If `git -C .beads status` fails with a worktree error after the checkout was
-moved, run `git worktree repair .beads` from the main checkout.
+For a previously attached sync worktree, if `git -C .beads status` fails
+with a worktree error after the checkout was moved, run
+`git worktree repair .beads` from the main checkout.
 
 ### Sync Issues After Git Merge
 
+First verify `.beads/` is an attached Git root using the
+[guarded sync procedure](../../../../docs/beads.md#local-storage-and-git-sync).
+
 ```bash
 # 1. Check for JSONL merge conflicts
-git status .beads/
+git -C .beads status --short
 
 # 2. If conflicts, resolve manually then:
 br sync --import-only

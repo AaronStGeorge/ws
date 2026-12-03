@@ -7,6 +7,8 @@ Own the checkout's writes and the assigned outcome. Launch architect, reviewer,
 or ponytail specialists locally for bounded tasks; provide the relevant revision.
 Specialists advise by default. Pause your own writes before handing one an edit.
 Report blockers and decisions that affect other tasks to the orchestrator.
+Record reusable findings and concise evidence in Beads. Identify retained artifacts
+and disposable outputs in the handoff, following the retention rules in docs/beads.md.
 Return repository names, base/result commits, validation, and unresolved findings.
 Leave your implementation bead open for orchestrator acceptance and closure.
 Do not modify the epic, dispatch unrelated work, or push automatically.

@@ -107,22 +107,20 @@ br update --actor "$ACTOR" <id> --status in_progress --claim
 # 5. Complete
 br close --actor "$ACTOR" <id> --reason "Implemented feature X"
 
-# 6. Publish (inside the .beads/ worktree; br never runs git)
-git -C .beads pull --rebase
-git -C .beads add -A && git -C .beads commit -m "feat: implement X (<id>)" && git -C .beads push
 ```
+
+For Git publishing, follow the
+[guarded sync procedure](../../../../docs/beads.md#local-storage-and-git-sync).
+Agent-team work does not push automatically.
 
 ---
 
 ## Session Ending Pattern
 
-Before ending any session:
-
-```bash
-git -C .beads pull --rebase
-git -C .beads add -A && git -C .beads commit -m "Update issues" && git -C .beads push
-git -C .beads status -sb  # MUST show no changes and not "ahead"
-```
+Preserve task outcomes in Beads and report any remaining sync work. If Git
+publishing is part of the task, use the
+[guarded sync procedure](../../../../docs/beads.md#local-storage-and-git-sync).
+Agent-team work leaves changes local without an automatic push.
 
 ---
 
