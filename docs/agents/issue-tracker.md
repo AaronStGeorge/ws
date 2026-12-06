@@ -61,6 +61,10 @@ Use native parent/sub-issue relationships when a hierarchy is requested.
 Set the requested project status and verify that new tickets appear in
 the actual project view; issue-side membership alone is insufficient.
 
+GitHub's project index can take several minutes to show a new card on the
+board. If the project item already has the requested status, leave it in
+place and recheck the board after the index has had time to catch up.
+
 ## Thread names
 
 When an orchestrator creates a workspace thread, prefix its name with `[W]`,
