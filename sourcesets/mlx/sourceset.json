@@ -1,0 +1,6 @@
+{
+  "repos": [
+    {"url": "git@github.com:AaronStGeorge/mlx.git"},
+    {"url": "git@github.com:ROCm/hrx-system.git"}
+  ]
+}
