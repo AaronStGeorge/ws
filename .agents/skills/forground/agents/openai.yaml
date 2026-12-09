@@ -1,0 +1,5 @@
+interface:
+  display_name: "Forground"
+  short_description: "Bring this workspace thread into the main checkout"
+policy:
+  allow_implicit_invocation: false
