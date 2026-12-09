@@ -1,3 +1,5 @@
+model_context_window = 500000
+
 [mcp_servers.workspace_threads]
 command = "bash"
 # Resolve the main checkout from either it or one of its linked worktrees.
